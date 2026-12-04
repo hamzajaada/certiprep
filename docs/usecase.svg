@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="Helvetica,Arial,sans-serif" font-size="12.5">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#334155" stroke-width="1.4"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L12 6L0 12z" fill="#fff" stroke="#334155" stroke-width="1.2"/></marker></defs>
+<rect x="210" y="18" width="735" height="730" rx="10" fill="#F8FAFC" stroke="#1F3461" stroke-width="1.5"/>
+<text x="578" y="40" text-anchor="middle" font-weight="700" font-size="14" fill="#0F1B33">Système CertiPrep</text>
+<g stroke="#0F1B33" stroke-width="2" fill="none"><circle cx="80" cy="332" r="14"/><line x1="80" y1="346" x2="80" y2="386"/><line x1="58" y1="362" x2="102" y2="362"/><line x1="80" y1="386" x2="62" y2="416"/><line x1="80" y1="386" x2="98" y2="416"/></g>
+<text x="80" y="436" text-anchor="middle" font-weight="700" fill="#0F1B33">Utilisateur</text>
+<line x1="104" y1="370" x2="278.0" y2="70.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="128.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="186.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="244.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="302.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="360.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="440.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="520.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="586.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="644.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="104" y1="370" x2="278.0" y2="702.0" stroke="#64748b" stroke-width="1.1"/>
+<line x1="467.3" y1="538.4" x2="780.5" y2="623.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="624" y="575" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«include»</text>
+<line x1="500.9" y1="598.4" x2="761.0" y2="630.3" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="631" y="608" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«include»</text>
+<line x1="521.8" y1="642.9" x2="752.1" y2="640.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="637" y="636" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«include»</text>
+<line x1="496.1" y1="688.5" x2="763.3" y2="650.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="630" y="664" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«include»</text>
+<line x1="445.0" y1="460.4" x2="797.6" y2="620.7" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="621" y="533" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«include»</text>
+<line x1="634.3" y1="419.6" x2="447.3" y2="499.7" stroke="#334155" stroke-width="1.3" marker-end="url(#tri)"/>
+<line x1="596.1" y1="492.0" x2="495.6" y2="506.3" stroke="#334155" stroke-width="1.3" marker-end="url(#tri)"/>
+<line x1="817.2" y1="351.4" x2="702.8" y2="458.6" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="808" y="413" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«extend»</text>
+<line x1="400.0" y1="418.0" x2="400.0" y2="382.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="436" y="400" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">«extend»</text>
+<ellipse cx="400" cy="70" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="74.5" text-anchor="middle" fill="#0F1B33">S'inscrire</text>
+<ellipse cx="400" cy="128" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="132.5" text-anchor="middle" fill="#0F1B33">Se déconnecter</text>
+<ellipse cx="400" cy="186" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="190.5" text-anchor="middle" fill="#0F1B33">Parcourir les fournisseurs</text>
+<ellipse cx="400" cy="244" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="248.5" text-anchor="middle" fill="#0F1B33">Consulter une certification</text>
+<ellipse cx="400" cy="302" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="306.5" text-anchor="middle" fill="#0F1B33">Rechercher un examen</text>
+<ellipse cx="400" cy="360" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="364.5" text-anchor="middle" fill="#0F1B33">Consulter le détail d'un examen</text>
+<ellipse cx="400" cy="440" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="444.5" text-anchor="middle" fill="#0F1B33">Gérer ses favoris</text>
+<ellipse cx="400" cy="520" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="524.5" text-anchor="middle" fill="#0F1B33">Passer un examen</text>
+<ellipse cx="400" cy="586" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="590.5" text-anchor="middle" fill="#0F1B33">Consulter le résultat et la correction</text>
+<ellipse cx="400" cy="644" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="648.5" text-anchor="middle" fill="#0F1B33">Consulter le tableau de bord</text>
+<ellipse cx="400" cy="702" rx="122" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="400" y="706.5" text-anchor="middle" fill="#0F1B33">Gérer son profil</text>
+<ellipse cx="680" cy="400" rx="100" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="680" y="404.5" text-anchor="middle" fill="#0F1B33">Mode Entraînement</text>
+<ellipse cx="680" cy="480" rx="100" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="680" y="484.5" text-anchor="middle" fill="#0F1B33">Mode Examen chronométré</text>
+<ellipse cx="840" cy="330" rx="98" ry="22" fill="#EEF2FF" stroke="#1F3461" stroke-width="1.4"/>
+<text x="840" y="334.5" text-anchor="middle" fill="#0F1B33">Marquer une question à revoir</text>
+<ellipse cx="840" cy="640" rx="88" ry="22" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4"/>
+<text x="840" y="644.5" text-anchor="middle" fill="#0F1B33">S'authentifier</text>
+</svg>

@@ -1,0 +1,96 @@
+classDiagram
+    direction LR
+    class User {
+        -String id
+        -String fullName
+        -String email
+        -String password
+        -Date createdAt
+        +register()
+        +login(email, password)
+        +logout()
+        +updateProfile(data)
+    }
+    class Vendor {
+        -String id
+        -String name
+        -String description
+        -String color
+        +getCertifications()
+        +getExams()
+    }
+    class Certification {
+        -String id
+        -String name
+        -Level level
+        -String description
+        +getRequiredExams()
+    }
+    class Exam {
+        -String code
+        -String title
+        -String family
+        -int durationMinutes
+        -int passingScore
+        -Date updatedAt
+        +getQuestionCount() int
+        +getQuestions(shuffle) Question[]
+    }
+    class Question {
+        -String id
+        -String text
+        -QuestionType type
+        -String explanation
+        +isCorrect(selectedIds) boolean
+    }
+    class Choice {
+        -String id
+        -String label
+        -boolean correct
+    }
+    class Attempt {
+        -String id
+        -Mode mode
+        -Date startedAt
+        -Date finishedAt
+        -int score
+        -boolean passed
+        -int timeSpentSec
+        +computeScore() int
+        +finish()
+    }
+    class UserAnswer {
+        -String[] selectedChoiceIds
+        -boolean marked
+        -boolean correct
+    }
+    class QuestionType {
+        <<enumeration>>
+        SINGLE
+        MULTIPLE
+    }
+    class Mode {
+        <<enumeration>>
+        PRACTICE
+        EXAM
+    }
+    class Level {
+        <<enumeration>>
+        FUNDAMENTALS
+        ASSOCIATE
+        PROFESSIONAL
+        EXPERT
+    }
+    Vendor "1" *-- "1..*" Certification : propose
+    Vendor "1" *-- "1..*" Exam : publie
+    Certification "*" o-- "1..*" Exam : requiert
+    Exam "1" *-- "1..*" Question : contient
+    Question "1" *-- "2..*" Choice : propose
+    User "1" --> "*" Attempt : effectue
+    Attempt "*" --> "1" Exam : porte sur
+    Attempt "1" *-- "*" UserAnswer : contient
+    UserAnswer "*" --> "1" Question : répond à
+    User "*" --> "*" Exam : favoris
+    Question ..> QuestionType
+    Attempt ..> Mode
+    Certification ..> Level
