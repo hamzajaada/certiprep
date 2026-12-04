@@ -80,3 +80,28 @@ Dans `src/data/questions.js`, ajoutez une entrée dans `questionBank` :
 Seuls les fichiers de `src/services/` changent : remplacer `fakeRequest(...)` par `fetch('/api/...')`. Les pages n'appellent que les services.
 
 > Authentification simulée : mots de passe en clair dans le `localStorage`, uniquement pour la démo.
+
+## Déploiement sur LWS
+
+```bash
+npm run build
+```
+
+Le dossier `dist/` contient tout le site (avec `.htaccess`, copié depuis `public/`).
+
+**Hébergement mutualisé LWS (Apache)** : envoyez le **contenu** de `dist/` (pas le dossier lui-même) dans `htdocs/` via le gestionnaire de fichiers LWS ou FTP (FileZilla). Activez l'affichage des fichiers cachés pour vérifier que `.htaccess` est bien envoyé : sans lui, recharger une page comme `/exams/AZ-900` donne une erreur 404.
+
+**Sous-dossier** (ex. `mondomaine.com/certiprep/`) : construisez avec `npx vite build --base=/certiprep/`, ajoutez `basename="/certiprep"` au `<BrowserRouter>` de `src/main.jsx`, et mettez `RewriteBase /certiprep/` et `RewriteRule ^ /certiprep/index.html [L]` dans `.htaccess`.
+
+**VPS LWS avec Nginx** : copiez `dist/` dans `/var/www/certiprep`, puis :
+
+```nginx
+server {
+    listen 80;
+    server_name certiprep.mondomaine.com;
+    root /var/www/certiprep;
+    index index.html;
+    location / { try_files $uri $uri/ /index.html; }
+    location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
+}
+```
