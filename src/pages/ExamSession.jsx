@@ -2,8 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { catalogService } from '../services/catalogService'
 import { attemptService } from '../services/attemptService'
-import { useAuth } from '../context/AuthContext'
-import { computeResult, isAnswerCorrect, shuffle, SECONDS_PER_QUESTION } from '../utils/scoring'
+import { isAnswerCorrect, shuffle, SECONDS_PER_QUESTION } from '../utils/scoring'
 import { formatDuration } from '../utils/format'
 import { Loader } from '../components/ui/Misc'
 import Modal from '../components/ui/Modal'
@@ -14,7 +13,6 @@ export default function ExamSession() {
   const [params] = useSearchParams()
   const mode = params.get('mode') === 'exam' ? 'EXAM' : 'PRACTICE'
   const isExam = mode === 'EXAM'
-  const { user } = useAuth()
   const navigate = useNavigate()
 
   const [exam, setExam] = useState(null)
@@ -26,42 +24,47 @@ export default function ExamSession() {
   const [timeLeft, setTimeLeft] = useState(0)
   const [confirmFinish, setConfirmFinish] = useState(false)
   const [confirmQuit, setConfirmQuit] = useState(false)
+  const [saveError, setSaveError] = useState('')
   const startedAt = useRef(new Date().toISOString())
   const finished = useRef(false)
 
   // Chargement de l'examen et des questions (RG5 : mélange en mode Examen)
   useEffect(() => {
-    Promise.all([catalogService.getExam(code), catalogService.getQuestions(code)]).then(([e, qs]) => {
-      setExam(e)
-      setQuestions(isExam ? shuffle(qs) : qs)
-      setTimeLeft(qs.length * SECONDS_PER_QUESTION)
-      startedAt.current = new Date().toISOString()
-      setLoading(false)
-    })
+    Promise.all([catalogService.getExam(code), catalogService.getQuestions(code)])
+      .then(([e, qs]) => {
+        setExam(e)
+        setQuestions(isExam ? shuffle(qs) : qs)
+        setTimeLeft(qs.length * SECONDS_PER_QUESTION)
+        startedAt.current = new Date().toISOString()
+      })
+      .catch(() => setExam(null))
+      .finally(() => setLoading(false))
   }, [code, isExam])
 
+  // Envoie les réponses au serveur, qui corrige (RG1 à RG4) et enregistre la tentative
   const finish = useCallback(async () => {
     if (finished.current || !exam) return
     finished.current = true
-    const result = computeResult(questions, answers, exam.passingScore)
-    const finishedAt = new Date().toISOString()
-    const attempt = await attemptService.save({
-      userId: user.id,
-      examCode: exam.code,
-      mode,
-      startedAt: startedAt.current,
-      finishedAt,
-      timeSpentSec: Math.round((new Date(finishedAt) - new Date(startedAt.current)) / 1000),
-      passingScore: exam.passingScore,
-      questionOrder: questions.map((q) => q.id),
-      answers: result.details,
-      score: result.score,
-      passed: result.passed,
-      correctCount: result.correctCount,
-      total: result.total,
-    })
-    navigate(`/results/${attempt.id}`, { replace: true })
-  }, [answers, exam, mode, navigate, questions, user])
+    setSaveError('')
+    try {
+      const attempt = await attemptService.save({
+        examCode: exam.code,
+        mode,
+        startedAt: startedAt.current,
+        questionOrder: questions.map((q) => q.id),
+        answers: questions.map((q) => ({
+          questionId: q.id,
+          selected: answers[q.id]?.selected ?? [],
+          marked: answers[q.id]?.marked ?? false,
+        })),
+      })
+      navigate(`/results/${attempt.id}`, { replace: true })
+    } catch (err) {
+      finished.current = false
+      setConfirmFinish(false)
+      setSaveError(err.message)
+    }
+  }, [answers, exam, mode, navigate, questions])
 
   // Minuteur (mode Examen) — soumission automatique à 0 (scénario A1)
   const finishRef = useRef(finish)
@@ -170,6 +173,14 @@ export default function ExamSession() {
           <div className="h-1 bg-orange-500 transition-all" style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
         </div>
       </header>
+
+      {saveError && (
+        <div role="alert" className="mx-auto mt-4 max-w-6xl px-4">
+          <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+            Le résultat n'a pas pu être enregistré : {saveError} Vos réponses sont conservées, réessayez « Terminer ».
+          </p>
+        </div>
+      )}
 
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[1fr_260px]">
         {/* Question */}

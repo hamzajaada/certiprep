@@ -1,91 +1,116 @@
 # CertiPrep — Plateforme d'entraînement aux certifications IT
 
-Projet PFA — React 19 + Vite + Tailwind CSS 4 + React Router 7, avec données mock (sans back-end).
+Projet PFA (Hamza et Youssef) : front **React 19 + Vite + Tailwind CSS 4**, back-end **Spring Boot 3.5 + MySQL** (XAMPP / phpMyAdmin), sécurité **JWT**, interface d'administration.
 Design inspiré d'ExamCollection : barre « Examens » par fournisseur, fil d'Ariane, tuiles de certifications, tableau Examen / Titre groupé par famille.
 
-## Lancer le projet
+```
+certiprep/
+├── backend/   API REST Spring Boot (port 8080)
+└── src/       Front React (port 5173)
+```
+
+## Lancer le projet en local
+
+### 1. Base de données (XAMPP)
+
+1. Ouvrez le panneau XAMPP et démarrez **MySQL** (et **Apache** pour phpMyAdmin).
+2. Rien d'autre à faire : la base `certiprep_db` et ses tables sont créées au premier démarrage du backend. Vous les verrez dans **http://localhost/phpmyadmin**.
+
+Si votre MySQL a un mot de passe ou un autre port, modifiez `backend/src/main/resources/application.properties` (`spring.datasource.url`, `username`, `password`).
+
+### 2. Backend Spring Boot (Java 17+)
+
+**Avec IntelliJ IDEA** : File → Open → choisissez le dossier `backend` → attendez que Maven télécharge les dépendances → lancez `CertiprepApplication`.
+
+**En ligne de commande** (Maven installé) :
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Au premier démarrage, le catalogue (6 fournisseurs, 21 certifications, 22 examens, 77 questions) et deux comptes sont créés :
+
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | admin@certiprep.ma | admin123 |
+| Utilisateur | demo@certiprep.ma | demo123 |
+
+### 3. Front React
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # version de production dans dist/
 ```
 
-Compte de démonstration : **demo@certiprep.ma / demo123** (ou créez un compte).
+L'adresse de l'API se règle dans `.env` (copie de `.env.example`) : `VITE_API_URL=http://localhost:8080/api`.
 
-## Fonctionnalités (acteur unique : Utilisateur)
+## Fonctionnalités
 
-- Inscription, connexion, déconnexion (simulées, `localStorage`)
-- Catalogue : 6 fournisseurs, 21 certifications, 22 examens, 77 questions
-- Recherche par code ou titre
-- Détail d'un examen + aperçu des questions + favoris
-- **Mode Entraînement** : bouton « Vérifier », correction et explication immédiates
-- **Mode Examen** : questions mélangées, minuteur (90 s / question), marquage « à revoir », soumission auto à 0
-- Résultat : score, Réussi/Échoué, correction détaillée filtrable (toutes / erreurs / marquées)
-- Tableau de bord : statistiques, historique, favoris, suggestions
-- Profil : nom, email, mot de passe
+**Utilisateur**
+- Inscription, connexion (JWT), profil
+- Catalogue par fournisseur, certifications, recherche
+- **Mode Entraînement** : correction et explication immédiates
+- **Mode Examen** : questions mélangées, minuteur (90 s / question), marquage, envoi automatique à 0
+- Résultat corrigé **par le serveur**, correction détaillée filtrable
+- Tableau de bord : statistiques, historique, favoris
 
-## Arborescence
+**Administrateur** (`/admin`, rôle ADMIN)
+- Tableau de bord : utilisateurs, examens, questions, tentatives, dernières tentatives
+- CRUD fournisseurs, certifications (avec examens requis), examens
+- Banque de questions par examen : choix A à F, une ou plusieurs bonnes réponses, explication
+- Utilisateurs : changer le rôle, supprimer un compte
+
+## API REST (résumé)
+
+| Méthode | Route | Accès |
+|---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | Public |
+| GET | `/api/auth/me` | Connecté |
+| GET | `/api/vendors`, `/api/vendors/{id}` | Public |
+| GET | `/api/certifications`, `/api/certifications/{id}` | Public |
+| GET | `/api/exams`, `/api/exams/popular`, `/api/exams/{code}`, `/api/exams/{code}/questions` | Public |
+| GET | `/api/stats`, `/api/search?q=` | Public |
+| PUT | `/api/users/me` | Connecté |
+| GET / POST / DELETE | `/api/users/me/favorites[/{code}]` | Connecté |
+| POST / GET | `/api/attempts`, `/api/attempts/stats`, `/api/attempts/{id}` | Connecté |
+| GET | `/api/admin/stats`, `/api/admin/users`, `/api/admin/questions?exam=` | Admin |
+| POST / PUT / DELETE | `/api/admin/vendors`, `/certifications`, `/exams`, `/questions`, `/users/{id}/role` | Admin |
+
+Toutes les erreurs ont la forme `{ "message": "..." }`.
+
+## Architecture du backend
+
+```
+backend/src/main/java/ma/emsi/certiprep/
+├── entity/        User, Vendor, Certification, Exam, Question, Choice, Attempt, UserAnswer + enums
+├── repository/    Spring Data JPA
+├── dto/           Objets JSON échangés avec le front (records)
+├── service/       Logique métier : CatalogService, AttemptService, ScoringRules (RG1–RG4), AdminService…
+├── controller/    Routes REST (+ admin/)
+├── security/      JWT (JwtService, JwtAuthFilter), SecurityConfig (CORS, rôles)
+├── exception/     ApiException + gestion globale des erreurs
+└── config/        DataSeeder : données initiales depuis resources/seed/catalog.json
+```
+
+## Architecture du front
 
 ```
 src/
-├── data/           # Données mock : vendors, certifications, exams, questions
-├── services/       # Accès aux données (async) — à remplacer par des appels API
-│   ├── api.js            # fakeRequest() : latence simulée
-│   ├── catalogService.js # fournisseurs, certifications, examens, recherche
-│   ├── authService.js    # inscription, connexion, profil
-│   ├── attemptService.js # tentatives et statistiques
-│   └── favoriteService.js
-├── context/AuthContext.jsx   # utilisateur connecté + favoris
-├── utils/          # scoring (RG1–RG5), format, storage, useFetch
-├── components/
-│   ├── layout/     # Header, VendorBar, Footer, Layout, Logo
-│   ├── ui/         # ExamTable, SearchBar, Breadcrumb, Modal, Misc (badges, cartes…)
-│   ├── ProtectedRoute.jsx
-│   └── ScrollToTop.jsx
-└── pages/          # Home, Login, Register, Vendors, VendorExams, CertificationDetail,
-                    # ExamDetail, ExamSession, Result, Dashboard, Profile, Search, NotFound
-docs/               # Diagrammes Mermaid (cas d'utilisation, classes)
+├── services/      api.js (fetch + JWT), catalogService, authService, attemptService, favoriteService, adminService
+├── context/       AuthContext (utilisateur, rôle, favoris)
+├── components/    layout, ui, admin (AdminLayout, CrudPage), ProtectedRoute, AdminRoute
+├── pages/         pages publiques et utilisateur
+└── pages/admin/   AdminDashboard, AdminVendors, AdminCertifications, AdminExams, AdminQuestions, AdminUsers
 ```
-
-## Routes
-
-| Route | Page | Connexion |
-|---|---|---|
-| `/` | Accueil | Non |
-| `/vendors`, `/vendors/:vendorId` | Fournisseurs / examens d'un fournisseur | Non |
-| `/certifications/:certId` | Détail certification | Non |
-| `/exams/:code` | Détail examen | Non |
-| `/search?q=` | Recherche | Non |
-| `/login`, `/register` | Authentification | Non |
-| `/exams/:code/session?mode=practice\|exam` | Simulateur | Oui |
-| `/results/:attemptId` | Résultat | Oui |
-| `/dashboard`, `/profile` | Tableau de bord, profil | Oui |
-
-## Ajouter des questions
-
-Dans `src/data/questions.js`, ajoutez une entrée dans `questionBank` :
-
-```js
-'AZ-204': bank('AZ-204', [
-  q('Texte de la question ?', ['Choix A', 'Choix B', 'Choix C', 'Choix D'], 'a', 'Explication.'),
-  q('Question à choix multiple ?', ['A', 'B', 'C', 'D'], 'a,c', 'Explication.'),
-]),
-```
-
-Écrivez toujours la ou les bonnes réponses en `'a'` / `'a,c'` : l'ordre affiché des choix est décalé automatiquement pour que la bonne réponse ne soit pas toujours A.
-
-## Brancher un back-end plus tard
-
-Seuls les fichiers de `src/services/` changent : remplacer `fakeRequest(...)` par `fetch('/api/...')`. Les pages n'appellent que les services.
-
-> Authentification simulée : mots de passe en clair dans le `localStorage`, uniquement pour la démo.
 
 ## Déploiement sur LWS
 
 ```bash
 npm run build
 ```
+
+Avant le build, mettez dans `.env` l'adresse publique de l'API (ex. `VITE_API_URL=https://api.mondomaine.com/api`) et ajoutez l'adresse du site dans `app.cors.allowed-origins` du backend. Le backend Spring Boot doit tourner sur un VPS (un hébergement mutualisé ne peut pas exécuter Java).
 
 Le dossier `dist/` contient tout le site (avec `.htaccess`, copié depuis `public/`).
 

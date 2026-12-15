@@ -5,16 +5,17 @@ import { favoriteService } from '../services/favoriteService'
 import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import { formatDateTime, formatDuration } from '../utils/format'
-import { EmptyState, Loader, StatCard, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, EmptyState, Loader, StatCard, VendorMark } from '../components/ui/Misc'
 
 export default function Dashboard() {
   const { user, favorites, toggleFavorite } = useAuth()
-  const stats = useFetch(() => attemptService.getStats(user.id), [user.id])
-  const history = useFetch(() => attemptService.getByUser(user.id), [user.id])
-  const favs = useFetch(() => favoriteService.getExams(user.id), [user.id, favorites.length])
+  const stats = useFetch(() => attemptService.getStats(), [user.id])
+  const history = useFetch(() => attemptService.getByUser(), [user.id])
+  const favs = useFetch(() => favoriteService.getExams(), [user.id, favorites.join(',')])
   const popular = useFetch(() => catalogService.getPopularExams())
 
   if (stats.loading || history.loading) return <Loader />
+  if (stats.error || history.error) return <ApiErrorBox error={stats.error ?? history.error} />
 
   const s = stats.data
   const tried = new Set(history.data.map((a) => a.examCode))
@@ -90,7 +91,7 @@ export default function Dashboard() {
             <h2 className="mb-4 text-xl font-bold text-navy-900">Mes favoris</h2>
             {favs.loading ? (
               <Loader />
-            ) : favs.data.length === 0 ? (
+            ) : !favs.data?.length ? (
               <p className="card p-5 text-sm text-slate-500">Ajoutez des examens à vos favoris depuis leur page de détail.</p>
             ) : (
               <ul className="space-y-2">

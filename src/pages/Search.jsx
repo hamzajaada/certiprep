@@ -4,12 +4,12 @@ import { useFetch } from '../utils/useFetch'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import ExamTable from '../components/ui/ExamTable'
 import SearchBar from '../components/ui/SearchBar'
-import { EmptyState, LevelBadge, Loader } from '../components/ui/Misc'
+import { ApiErrorBox, EmptyState, LevelBadge, Loader } from '../components/ui/Misc'
 
 export default function Search() {
   const [params] = useSearchParams()
   const q = params.get('q') ?? ''
-  const { data, loading } = useFetch(() => catalogService.search(q), [q])
+  const { data, loading, error } = useFetch(() => catalogService.search(q), [q])
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -20,6 +20,8 @@ export default function Search() {
 
       {loading ? (
         <Loader />
+      ) : error ? (
+        <ApiErrorBox error={error} />
       ) : (
         <>
           <h1 className="mt-8 text-2xl font-bold text-navy-900">

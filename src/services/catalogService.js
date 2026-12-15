@@ -1,89 +1,33 @@
-import { vendors } from '../data/vendors'
-import { certifications } from '../data/certifications'
-import { exams } from '../data/exams'
-import { getQuestionsByExam } from '../data/questions'
-import { fakeRequest } from './api'
+import { http } from './api'
 
-// Ajoute le nombre de questions à chaque examen
-const withCount = (exam) => ({ ...exam, questionCount: getQuestionsByExam(exam.code).length })
+// La liste des fournisseurs sert à chaque page (barre de navigation) : on la garde en cache 1 minute
+let vendorsCache = null
+let vendorsCacheTime = 0
+const cachedVendors = () => {
+  if (!vendorsCache || Date.now() - vendorsCacheTime > 60_000) {
+    vendorsCacheTime = Date.now()
+    vendorsCache = http('/vendors').catch((err) => {
+      vendorsCache = null
+      throw err
+    })
+  }
+  return vendorsCache
+}
+export const clearCatalogCache = () => {
+  vendorsCache = null
+}
 
+// Lecture du catalogue (routes publiques de l'API)
 export const catalogService = {
-  getVendors() {
-    const data = vendors.map((v) => ({
-      ...v,
-      certificationCount: certifications.filter((c) => c.vendorId === v.id).length,
-      examCount: exams.filter((e) => e.vendorId === v.id).length,
-    }))
-    return fakeRequest(data)
-  },
-
-  getVendor(vendorId) {
-    const vendor = vendors.find((v) => v.id === vendorId)
-    if (!vendor) return fakeRequest(null)
-    return fakeRequest({
-      ...vendor,
-      certifications: certifications.filter((c) => c.vendorId === vendorId),
-      exams: exams.filter((e) => e.vendorId === vendorId).map(withCount),
-    })
-  },
-
-  getCertification(certId) {
-    const cert = certifications.find((c) => c.id === certId)
-    if (!cert) return fakeRequest(null)
-    return fakeRequest({
-      ...cert,
-      vendor: vendors.find((v) => v.id === cert.vendorId),
-      exams: cert.examCodes.map((code) => exams.find((e) => e.code === code)).filter(Boolean).map(withCount),
-    })
-  },
-
-  getCertificationsByExam(code) {
-    return fakeRequest(certifications.filter((c) => c.examCodes.includes(code)))
-  },
-
-  getExam(code) {
-    const exam = exams.find((e) => e.code.toLowerCase() === String(code).toLowerCase())
-    if (!exam) return fakeRequest(null)
-    return fakeRequest({
-      ...withCount(exam),
-      vendor: vendors.find((v) => v.id === exam.vendorId),
-      certifications: certifications.filter((c) => c.examCodes.includes(exam.code)),
-    })
-  },
-
-  getQuestions(code) {
-    return fakeRequest(getQuestionsByExam(code))
-  },
-
-  getPopularExams() {
-    return fakeRequest(
-      exams
-        .filter((e) => e.popular)
-        .map((e) => ({ ...withCount(e), vendor: vendors.find((v) => v.id === e.vendorId) })),
-    )
-  },
-
-  getStats() {
-    const questionTotal = exams.reduce((sum, e) => sum + getQuestionsByExam(e.code).length, 0)
-    return fakeRequest({
-      vendors: vendors.length,
-      certifications: certifications.length,
-      exams: exams.length,
-      questions: questionTotal,
-    })
-  },
-
-  // BF06 : recherche par code ou mot du titre
-  search(term) {
-    const t = term.trim().toLowerCase()
-    if (!t) return fakeRequest({ exams: [], certifications: [] })
-    return fakeRequest({
-      exams: exams
-        .filter((e) => e.code.toLowerCase().includes(t) || e.title.toLowerCase().includes(t))
-        .map((e) => ({ ...withCount(e), vendor: vendors.find((v) => v.id === e.vendorId) })),
-      certifications: certifications
-        .filter((c) => c.name.toLowerCase().includes(t))
-        .map((c) => ({ ...c, vendor: vendors.find((v) => v.id === c.vendorId) })),
-    })
-  },
+  getVendors: () => cachedVendors(),
+  getVendor: (vendorId) => http(`/vendors/${encodeURIComponent(vendorId)}`),
+  getCertifications: () => http('/certifications'),
+  getCertification: (certId) => http(`/certifications/${encodeURIComponent(certId)}`),
+  getExams: () => http('/exams'),
+  getExam: (code) => http(`/exams/${encodeURIComponent(code)}`),
+  getQuestions: (code) => http(`/exams/${encodeURIComponent(code)}/questions`),
+  getPopularExams: () => http('/exams/popular'),
+  getStats: () => http('/stats'),
+  search: (term) =>
+    term.trim() ? http(`/search?q=${encodeURIComponent(term.trim())}`) : Promise.resolve({ exams: [], certifications: [] }),
 }

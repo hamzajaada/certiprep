@@ -21,13 +21,12 @@ export default function Result() {
 
   const { data, loading } = useFetch(async () => {
     const attempt = await attemptService.getById(attemptId)
-    if (!attempt || attempt.userId !== user.id) return null
     const [exam, questions] = await Promise.all([
       catalogService.getExam(attempt.examCode),
       catalogService.getQuestions(attempt.examCode),
     ])
     return { attempt, exam, questions }
-  }, [attemptId])
+  }, [attemptId, user.id])
 
   if (loading) return <Loader />
   if (!data) {

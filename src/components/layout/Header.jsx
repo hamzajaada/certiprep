@@ -11,7 +11,7 @@ const navClass = ({ isActive }) =>
   }`
 
 export default function Header() {
-  const { user, logout } = useAuth()
+  const { user, isAdmin, logout } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -43,6 +43,7 @@ export default function Header() {
           <NavLink to="/" end className={navClass}>Accueil</NavLink>
           <NavLink to="/vendors" className={navClass}>Examens</NavLink>
           {user && <NavLink to="/dashboard" className={navClass}>Tableau de bord</NavLink>}
+          {isAdmin && <NavLink to="/admin" className={navClass}>Administration</NavLink>}
         </nav>
 
         <div className="hidden flex-1 md:block">
@@ -72,6 +73,7 @@ export default function Header() {
                   </div>
                   <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="block px-4 py-2 hover:bg-slate-50">Tableau de bord</Link>
                   <Link to="/profile" onClick={() => setMenuOpen(false)} className="block px-4 py-2 hover:bg-slate-50">Mon profil</Link>
+                  {isAdmin && <Link to="/admin" onClick={() => setMenuOpen(false)} className="block px-4 py-2 font-semibold text-navy-800 hover:bg-slate-50">Administration</Link>}
                   <button onClick={handleLogout} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-red-50">Se déconnecter</button>
                 </div>
               )}
@@ -99,6 +101,7 @@ export default function Header() {
             <NavLink to="/" end className={navClass}>Accueil</NavLink>
             <NavLink to="/vendors" className={navClass}>Examens</NavLink>
             {user && <NavLink to="/dashboard" className={navClass}>Tableau de bord</NavLink>}
+            {isAdmin && <NavLink to="/admin" className={navClass}>Administration</NavLink>}
             {!user && <NavLink to="/login" className={navClass}>Connexion</NavLink>}
           </nav>
         </div>

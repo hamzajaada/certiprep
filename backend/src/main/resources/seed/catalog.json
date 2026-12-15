@@ -1,0 +1,2255 @@
+{
+  "vendors": [
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "shortName": "MS",
+      "color": "#0078D4",
+      "description": "Certifications Azure, Microsoft 365, Power Platform et IA. Elles valident les compétences cloud et données les plus demandées en entreprise."
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon AWS",
+      "shortName": "AWS",
+      "color": "#FF9900",
+      "description": "Certifications Amazon Web Services, du niveau Cloud Practitioner jusqu'aux niveaux Associate et Professional."
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "shortName": "CS",
+      "color": "#049FD9",
+      "description": "Certifications réseau CCNA et CCNP : routage, commutation, sécurité et automatisation."
+    },
+    {
+      "id": "comptia",
+      "name": "CompTIA",
+      "shortName": "CT",
+      "color": "#C8202F",
+      "description": "Certifications neutres A+, Network+ et Security+, reconnues comme base des métiers IT."
+    },
+    {
+      "id": "google",
+      "name": "Google Cloud",
+      "shortName": "GC",
+      "color": "#34A853",
+      "description": "Certifications Google Cloud : Digital Leader, Associate Cloud Engineer et Professional Cloud Architect."
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "shortName": "OR",
+      "color": "#C74634",
+      "description": "Certifications Java SE et Oracle Cloud Infrastructure (OCI), dont les parcours Foundations et IA."
+    }
+  ],
+  "exams": [
+    {
+      "code": "AZ-900",
+      "vendorId": "microsoft",
+      "family": "Azure",
+      "title": "Microsoft Azure Fundamentals",
+      "durationMinutes": 45,
+      "passingScore": 70,
+      "updatedAt": "2026-11-28",
+      "popular": true
+    },
+    {
+      "code": "AI-900",
+      "vendorId": "microsoft",
+      "family": "Azure",
+      "title": "Microsoft Azure AI Fundamentals",
+      "durationMinutes": 45,
+      "passingScore": 70,
+      "updatedAt": "2026-11-20",
+      "popular": true
+    },
+    {
+      "code": "AZ-104",
+      "vendorId": "microsoft",
+      "family": "Azure",
+      "title": "Microsoft Azure Administrator",
+      "durationMinutes": 100,
+      "passingScore": 70,
+      "updatedAt": "2026-11-25",
+      "popular": true
+    },
+    {
+      "code": "AZ-204",
+      "vendorId": "microsoft",
+      "family": "Azure",
+      "title": "Developing Solutions for Microsoft Azure",
+      "durationMinutes": 100,
+      "passingScore": 70,
+      "updatedAt": "2026-10-30",
+      "popular": false
+    },
+    {
+      "code": "AZ-305",
+      "vendorId": "microsoft",
+      "family": "Azure",
+      "title": "Designing Microsoft Azure Infrastructure Solutions",
+      "durationMinutes": 100,
+      "passingScore": 70,
+      "updatedAt": "2026-10-12",
+      "popular": false
+    },
+    {
+      "code": "PL-300",
+      "vendorId": "microsoft",
+      "family": "Power Platform",
+      "title": "Microsoft Power BI Data Analyst",
+      "durationMinutes": 100,
+      "passingScore": 70,
+      "updatedAt": "2026-11-18",
+      "popular": true
+    },
+    {
+      "code": "MS-900",
+      "vendorId": "microsoft",
+      "family": "Microsoft 365",
+      "title": "Microsoft 365 Fundamentals",
+      "durationMinutes": 45,
+      "passingScore": 70,
+      "updatedAt": "2026-09-22",
+      "popular": false
+    },
+    {
+      "code": "CLF-C02",
+      "vendorId": "amazon",
+      "family": "Foundational",
+      "title": "AWS Certified Cloud Practitioner",
+      "durationMinutes": 90,
+      "passingScore": 70,
+      "updatedAt": "2026-11-27",
+      "popular": true
+    },
+    {
+      "code": "SAA-C03",
+      "vendorId": "amazon",
+      "family": "Associate",
+      "title": "AWS Certified Solutions Architect – Associate",
+      "durationMinutes": 130,
+      "passingScore": 72,
+      "updatedAt": "2026-11-21",
+      "popular": true
+    },
+    {
+      "code": "DVA-C02",
+      "vendorId": "amazon",
+      "family": "Associate",
+      "title": "AWS Certified Developer – Associate",
+      "durationMinutes": 130,
+      "passingScore": 72,
+      "updatedAt": "2026-10-05",
+      "popular": false
+    },
+    {
+      "code": "200-301",
+      "vendorId": "cisco",
+      "family": "CCNA",
+      "title": "Implementing and Administering Cisco Solutions (CCNA)",
+      "durationMinutes": 120,
+      "passingScore": 75,
+      "updatedAt": "2026-11-26",
+      "popular": true
+    },
+    {
+      "code": "350-401",
+      "vendorId": "cisco",
+      "family": "CCNP Enterprise",
+      "title": "Implementing Cisco Enterprise Network Core Technologies (ENCOR)",
+      "durationMinutes": 120,
+      "passingScore": 75,
+      "updatedAt": "2026-10-19",
+      "popular": false
+    },
+    {
+      "code": "220-1101",
+      "vendorId": "comptia",
+      "family": "A+",
+      "title": "CompTIA A+ Core 1",
+      "durationMinutes": 90,
+      "passingScore": 75,
+      "updatedAt": "2026-11-15",
+      "popular": false
+    },
+    {
+      "code": "220-1102",
+      "vendorId": "comptia",
+      "family": "A+",
+      "title": "CompTIA A+ Core 2",
+      "durationMinutes": 90,
+      "passingScore": 78,
+      "updatedAt": "2026-10-08",
+      "popular": false
+    },
+    {
+      "code": "N10-009",
+      "vendorId": "comptia",
+      "family": "Network+",
+      "title": "CompTIA Network+",
+      "durationMinutes": 90,
+      "passingScore": 80,
+      "updatedAt": "2026-11-10",
+      "popular": false
+    },
+    {
+      "code": "SY0-701",
+      "vendorId": "comptia",
+      "family": "Security+",
+      "title": "CompTIA Security+",
+      "durationMinutes": 90,
+      "passingScore": 83,
+      "updatedAt": "2026-11-29",
+      "popular": true
+    },
+    {
+      "code": "CDL",
+      "vendorId": "google",
+      "family": "Foundational",
+      "title": "Google Cloud Digital Leader",
+      "durationMinutes": 90,
+      "passingScore": 70,
+      "updatedAt": "2026-11-12",
+      "popular": false
+    },
+    {
+      "code": "ACE",
+      "vendorId": "google",
+      "family": "Associate",
+      "title": "Google Associate Cloud Engineer",
+      "durationMinutes": 120,
+      "passingScore": 70,
+      "updatedAt": "2026-10-25",
+      "popular": false
+    },
+    {
+      "code": "PCA",
+      "vendorId": "google",
+      "family": "Professional",
+      "title": "Google Professional Cloud Architect",
+      "durationMinutes": 120,
+      "passingScore": 70,
+      "updatedAt": "2026-09-30",
+      "popular": false
+    },
+    {
+      "code": "1Z0-829",
+      "vendorId": "oracle",
+      "family": "Java",
+      "title": "Java SE 17 Developer",
+      "durationMinutes": 90,
+      "passingScore": 68,
+      "updatedAt": "2026-11-22",
+      "popular": true
+    },
+    {
+      "code": "1Z0-1122",
+      "vendorId": "oracle",
+      "family": "Oracle Cloud",
+      "title": "OCI AI Foundations Associate",
+      "durationMinutes": 60,
+      "passingScore": 65,
+      "updatedAt": "2026-11-19",
+      "popular": false
+    },
+    {
+      "code": "1Z0-1085",
+      "vendorId": "oracle",
+      "family": "Oracle Cloud",
+      "title": "OCI Foundations Associate",
+      "durationMinutes": 60,
+      "passingScore": 65,
+      "updatedAt": "2026-09-14",
+      "popular": false
+    }
+  ],
+  "certifications": [
+    {
+      "id": "azure-fundamentals",
+      "vendorId": "microsoft",
+      "name": "Azure Fundamentals",
+      "level": "FUNDAMENTALS",
+      "description": "Concepts cloud, services Azure, sécurité, gouvernance et tarification.",
+      "examCodes": [
+        "AZ-900"
+      ]
+    },
+    {
+      "id": "azure-ai-fundamentals",
+      "vendorId": "microsoft",
+      "name": "Azure AI Fundamentals",
+      "level": "FUNDAMENTALS",
+      "description": "Notions de machine learning, vision, langage naturel et IA générative sur Azure.",
+      "examCodes": [
+        "AI-900"
+      ]
+    },
+    {
+      "id": "azure-administrator",
+      "vendorId": "microsoft",
+      "name": "Azure Administrator Associate",
+      "level": "ASSOCIATE",
+      "description": "Gestion des identités, du stockage, du calcul et des réseaux virtuels Azure.",
+      "examCodes": [
+        "AZ-104"
+      ]
+    },
+    {
+      "id": "azure-developer",
+      "vendorId": "microsoft",
+      "name": "Azure Developer Associate",
+      "level": "ASSOCIATE",
+      "description": "Conception et déploiement de solutions cloud sur Azure.",
+      "examCodes": [
+        "AZ-204"
+      ]
+    },
+    {
+      "id": "azure-architect",
+      "vendorId": "microsoft",
+      "name": "Azure Solutions Architect Expert",
+      "level": "EXPERT",
+      "description": "Conception d'infrastructures, de données et de solutions de continuité sur Azure.",
+      "examCodes": [
+        "AZ-104",
+        "AZ-305"
+      ]
+    },
+    {
+      "id": "power-bi-analyst",
+      "vendorId": "microsoft",
+      "name": "Power BI Data Analyst Associate",
+      "level": "ASSOCIATE",
+      "description": "Préparation, modélisation et visualisation des données avec Power BI.",
+      "examCodes": [
+        "PL-300"
+      ]
+    },
+    {
+      "id": "m365-fundamentals",
+      "vendorId": "microsoft",
+      "name": "Microsoft 365 Fundamentals",
+      "level": "FUNDAMENTALS",
+      "description": "Services Microsoft 365, sécurité, conformité et licences.",
+      "examCodes": [
+        "MS-900"
+      ]
+    },
+    {
+      "id": "aws-cloud-practitioner",
+      "vendorId": "amazon",
+      "name": "AWS Certified Cloud Practitioner",
+      "level": "FUNDAMENTALS",
+      "description": "Valeur du cloud AWS, services principaux, sécurité et facturation.",
+      "examCodes": [
+        "CLF-C02"
+      ]
+    },
+    {
+      "id": "aws-solutions-architect",
+      "vendorId": "amazon",
+      "name": "AWS Solutions Architect – Associate",
+      "level": "ASSOCIATE",
+      "description": "Conception d'architectures résilientes, performantes, sécurisées et économiques.",
+      "examCodes": [
+        "SAA-C03"
+      ]
+    },
+    {
+      "id": "aws-developer",
+      "vendorId": "amazon",
+      "name": "AWS Developer – Associate",
+      "level": "ASSOCIATE",
+      "description": "Développement, déploiement et débogage d’applications sur AWS.",
+      "examCodes": [
+        "DVA-C02"
+      ]
+    },
+    {
+      "id": "ccna",
+      "vendorId": "cisco",
+      "name": "CCNA",
+      "level": "ASSOCIATE",
+      "description": "Fondamentaux réseau, accès, connectivité IP, services IP, sécurité et automatisation.",
+      "examCodes": [
+        "200-301"
+      ]
+    },
+    {
+      "id": "ccnp-enterprise",
+      "vendorId": "cisco",
+      "name": "CCNP Enterprise",
+      "level": "PROFESSIONAL",
+      "description": "Technologies réseau d’entreprise : architecture, virtualisation, assurance et sécurité.",
+      "examCodes": [
+        "350-401"
+      ]
+    },
+    {
+      "id": "comptia-a-plus",
+      "vendorId": "comptia",
+      "name": "CompTIA A+",
+      "level": "FUNDAMENTALS",
+      "description": "Matériel, systèmes d’exploitation, dépannage et support utilisateur.",
+      "examCodes": [
+        "220-1101",
+        "220-1102"
+      ]
+    },
+    {
+      "id": "comptia-network-plus",
+      "vendorId": "comptia",
+      "name": "CompTIA Network+",
+      "level": "ASSOCIATE",
+      "description": "Conception, configuration et dépannage des réseaux filaires et sans fil.",
+      "examCodes": [
+        "N10-009"
+      ]
+    },
+    {
+      "id": "comptia-security-plus",
+      "vendorId": "comptia",
+      "name": "CompTIA Security+",
+      "level": "ASSOCIATE",
+      "description": "Menaces, architecture de sécurité, opérations et gestion des risques.",
+      "examCodes": [
+        "SY0-701"
+      ]
+    },
+    {
+      "id": "gcp-digital-leader",
+      "vendorId": "google",
+      "name": "Cloud Digital Leader",
+      "level": "FUNDAMENTALS",
+      "description": "Transformation numérique avec Google Cloud, données, IA et sécurité.",
+      "examCodes": [
+        "CDL"
+      ]
+    },
+    {
+      "id": "gcp-ace",
+      "vendorId": "google",
+      "name": "Associate Cloud Engineer",
+      "level": "ASSOCIATE",
+      "description": "Déploiement, supervision et gestion de solutions Google Cloud.",
+      "examCodes": [
+        "ACE"
+      ]
+    },
+    {
+      "id": "gcp-pca",
+      "vendorId": "google",
+      "name": "Professional Cloud Architect",
+      "level": "PROFESSIONAL",
+      "description": "Conception d’architectures cloud sécurisées et évolutives.",
+      "examCodes": [
+        "PCA"
+      ]
+    },
+    {
+      "id": "java-se-17",
+      "vendorId": "oracle",
+      "name": "Java SE 17 Developer (OCP)",
+      "level": "PROFESSIONAL",
+      "description": "Langage Java 17 : POO, collections, streams, concurrence, modules.",
+      "examCodes": [
+        "1Z0-829"
+      ]
+    },
+    {
+      "id": "oci-ai-foundations",
+      "vendorId": "oracle",
+      "name": "OCI AI Foundations Associate",
+      "level": "FUNDAMENTALS",
+      "description": "IA, machine learning, deep learning et IA générative sur Oracle Cloud.",
+      "examCodes": [
+        "1Z0-1122"
+      ]
+    },
+    {
+      "id": "oci-foundations",
+      "vendorId": "oracle",
+      "name": "OCI Foundations Associate",
+      "level": "FUNDAMENTALS",
+      "description": "Concepts de base d’Oracle Cloud Infrastructure.",
+      "examCodes": [
+        "1Z0-1085"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "examCode": "AZ-900",
+      "text": "Quel modèle de service cloud vous laisse gérer le système d’exploitation des machines virtuelles ?",
+      "explanation": "En IaaS, le fournisseur gère le matériel physique ; le client reste responsable du système d'exploitation, des correctifs et des applications.",
+      "choices": [
+        {
+          "label": "FaaS",
+          "correct": false
+        },
+        {
+          "label": "IaaS",
+          "correct": true
+        },
+        {
+          "label": "PaaS",
+          "correct": false
+        },
+        {
+          "label": "SaaS",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Quel service Azure permet de définir des règles imposant, par exemple, les régions autorisées pour les ressources ?",
+      "explanation": "Azure Policy évalue et applique des règles de conformité sur les ressources, comme la restriction des emplacements.",
+      "choices": [
+        {
+          "label": "Azure Monitor",
+          "correct": false
+        },
+        {
+          "label": "Microsoft Defender for Cloud",
+          "correct": false
+        },
+        {
+          "label": "Azure Advisor",
+          "correct": false
+        },
+        {
+          "label": "Azure Policy",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Quels avantages sont propres au cloud public ? (2 réponses)",
+      "explanation": "Le cloud public remplace les dépenses d'investissement (CapEx) par des dépenses d'exploitation (OpEx) et permet d'ajuster les ressources à la demande.",
+      "choices": [
+        {
+          "label": "Élasticité selon la demande",
+          "correct": true
+        },
+        {
+          "label": "Données toujours hébergées dans vos locaux",
+          "correct": false
+        },
+        {
+          "label": "Aucune dépense d’investissement initiale",
+          "correct": true
+        },
+        {
+          "label": "Contrôle total du matériel physique",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Qu’est-ce qu’une zone de disponibilité Azure ?",
+      "explanation": "Une zone de disponibilité regroupe un ou plusieurs datacenters avec alimentation, refroidissement et réseau indépendants dans une même région.",
+      "choices": [
+        {
+          "label": "Une paire de régions dans le même pays",
+          "correct": false
+        },
+        {
+          "label": "Un groupe de ressources partagé",
+          "correct": false
+        },
+        {
+          "label": "Un réseau virtuel isolé",
+          "correct": false
+        },
+        {
+          "label": "Un ou plusieurs centres de données physiquement séparés au sein d’une région",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Quel outil estime le coût mensuel de services Azure avant leur déploiement ?",
+      "explanation": "La calculatrice de prix estime le coût de services précis. La calculatrice TCO compare un hébergement local avec Azure.",
+      "choices": [
+        {
+          "label": "Azure Cost Management",
+          "correct": false
+        },
+        {
+          "label": "Calculatrice TCO",
+          "correct": false
+        },
+        {
+          "label": "Azure Advisor",
+          "correct": false
+        },
+        {
+          "label": "Calculatrice de prix Azure",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Quel service fournit l’authentification unique (SSO) et l’authentification multifacteur ?",
+      "explanation": "Microsoft Entra ID (ex-Azure AD) est le service d’identité qui gère SSO, MFA et accès conditionnel.",
+      "choices": [
+        {
+          "label": "Azure Key Vault",
+          "correct": false
+        },
+        {
+          "label": "Azure Firewall",
+          "correct": false
+        },
+        {
+          "label": "Azure DNS",
+          "correct": false
+        },
+        {
+          "label": "Microsoft Entra ID",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Un verrou « ReadOnly » est appliqué à un groupe de ressources. Que se passe-t-il ?",
+      "explanation": "Un verrou ReadOnly autorise la lecture et bloque toute modification ou suppression, même pour un propriétaire.",
+      "choices": [
+        {
+          "label": "Seuls les propriétaires peuvent lire les ressources",
+          "correct": false
+        },
+        {
+          "label": "Les ressources sont copiées dans une autre région",
+          "correct": false
+        },
+        {
+          "label": "Les ressources peuvent être lues mais ni modifiées ni supprimées",
+          "correct": true
+        },
+        {
+          "label": "Les ressources sont supprimées après 30 jours",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-900",
+      "text": "Dans le modèle de responsabilité partagée, qui est toujours responsable des données et des comptes ?",
+      "explanation": "Quel que soit le modèle (IaaS, PaaS, SaaS), le client reste responsable de ses données, de ses appareils et de ses identités.",
+      "choices": [
+        {
+          "label": "Les deux à parts égales",
+          "correct": false
+        },
+        {
+          "label": "Le client",
+          "correct": true
+        },
+        {
+          "label": "Microsoft",
+          "correct": false
+        },
+        {
+          "label": "Le fournisseur réseau",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Prédire le prix d’une maison à partir de sa surface est un problème de…",
+      "explanation": "La régression prédit une valeur numérique continue, comme un prix.",
+      "choices": [
+        {
+          "label": "Clustering",
+          "correct": false
+        },
+        {
+          "label": "Détection d’anomalies",
+          "correct": false
+        },
+        {
+          "label": "Régression",
+          "correct": true
+        },
+        {
+          "label": "Classification",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Regrouper des clients selon leurs habitudes d’achat sans étiquettes préalables relève…",
+      "explanation": "Le clustering est un apprentissage non supervisé qui forme des groupes à partir de données non étiquetées.",
+      "choices": [
+        {
+          "label": "De la traduction",
+          "correct": false
+        },
+        {
+          "label": "Du clustering",
+          "correct": true
+        },
+        {
+          "label": "De la régression",
+          "correct": false
+        },
+        {
+          "label": "De la classification",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Quel service Azure extrait du texte d’une image ou d’un document scanné ?",
+      "explanation": "La fonction OCR d’Azure AI Vision lit le texte imprimé ou manuscrit dans les images.",
+      "choices": [
+        {
+          "label": "Azure AI Translator",
+          "correct": false
+        },
+        {
+          "label": "Azure Bot Service",
+          "correct": false
+        },
+        {
+          "label": "Azure Machine Learning designer",
+          "correct": false
+        },
+        {
+          "label": "Azure AI Vision (OCR)",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Quels principes font partie de l’IA responsable selon Microsoft ? (2 réponses)",
+      "explanation": "Les six principes sont : équité, fiabilité et sécurité, confidentialité, inclusion, transparence et responsabilité.",
+      "choices": [
+        {
+          "label": "Rentabilité",
+          "correct": false
+        },
+        {
+          "label": "Transparence",
+          "correct": true
+        },
+        {
+          "label": "Rapidité",
+          "correct": false
+        },
+        {
+          "label": "Équité",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Quel service permet d’utiliser des modèles GPT dans une application d’entreprise ?",
+      "explanation": "Azure OpenAI Service donne accès aux modèles GPT avec la sécurité et la conformité d’Azure.",
+      "choices": [
+        {
+          "label": "Azure AI Search",
+          "correct": false
+        },
+        {
+          "label": "Azure Functions",
+          "correct": false
+        },
+        {
+          "label": "Azure Data Factory",
+          "correct": false
+        },
+        {
+          "label": "Azure OpenAI Service",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AI-900",
+      "text": "Identifier la langue d’un texte est une tâche de…",
+      "explanation": "La détection de langue est une capacité d’analyse de texte, donc du traitement du langage naturel (NLP).",
+      "choices": [
+        {
+          "label": "Vision par ordinateur",
+          "correct": false
+        },
+        {
+          "label": "Régression",
+          "correct": false
+        },
+        {
+          "label": "Reconnaissance vocale",
+          "correct": false
+        },
+        {
+          "label": "Traitement du langage naturel",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Vous devez donner à un utilisateur le droit de gérer les machines virtuelles sans gérer leur accès. Quel rôle intégré attribuer ?",
+      "explanation": "Virtual Machine Contributor permet de gérer les VM mais pas les attributions de rôles.",
+      "choices": [
+        {
+          "label": "Virtual Machine Contributor",
+          "correct": true
+        },
+        {
+          "label": "Owner",
+          "correct": false
+        },
+        {
+          "label": "User Access Administrator",
+          "correct": false
+        },
+        {
+          "label": "Reader",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Quel niveau d’accès de stockage Blob convient à des données rarement lues et conservées au moins 180 jours ?",
+      "explanation": "Le niveau Archive a le coût de stockage le plus faible, avec une latence de réhydratation de plusieurs heures.",
+      "choices": [
+        {
+          "label": "Hot",
+          "correct": false
+        },
+        {
+          "label": "Cool",
+          "correct": false
+        },
+        {
+          "label": "Premium",
+          "correct": false
+        },
+        {
+          "label": "Archive",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Deux réseaux virtuels doivent communiquer via le réseau backbone Microsoft. Que configurez-vous ?",
+      "explanation": "Le VNet peering relie deux réseaux virtuels avec une faible latence sur le backbone Microsoft.",
+      "choices": [
+        {
+          "label": "Peering de réseaux virtuels",
+          "correct": true
+        },
+        {
+          "label": "VPN point à site",
+          "correct": false
+        },
+        {
+          "label": "Azure Front Door",
+          "correct": false
+        },
+        {
+          "label": "Un groupe de sécurité d’application",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Quel élément filtre le trafic entrant et sortant au niveau d’un sous-réseau ou d’une carte réseau ?",
+      "explanation": "Un NSG contient des règles de sécurité qui autorisent ou refusent le trafic selon l’adresse, le port et le protocole.",
+      "choices": [
+        {
+          "label": "Table de routage",
+          "correct": false
+        },
+        {
+          "label": "Azure DNS",
+          "correct": false
+        },
+        {
+          "label": "Load Balancer",
+          "correct": false
+        },
+        {
+          "label": "Groupe de sécurité réseau (NSG)",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Pour protéger des VM contre la panne d’un datacenter, vous les déployez… (2 réponses possibles)",
+      "explanation": "Les zones de disponibilité protègent contre la perte d’un datacenter ; les availability sets répartissent les VM sur plusieurs domaines d’erreur et de mise à jour.",
+      "choices": [
+        {
+          "label": "Dans un groupe à haute disponibilité (availability set)",
+          "correct": true
+        },
+        {
+          "label": "Dans le même domaine d’erreur",
+          "correct": false
+        },
+        {
+          "label": "Sur un seul disque managé",
+          "correct": false
+        },
+        {
+          "label": "Dans des zones de disponibilité différentes",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "AZ-104",
+      "text": "Quel outil collecte et interroge les journaux avec le langage KQL ?",
+      "explanation": "Un espace de travail Log Analytics stocke les journaux, interrogés avec Kusto Query Language (KQL).",
+      "choices": [
+        {
+          "label": "Storage Explorer",
+          "correct": false
+        },
+        {
+          "label": "Log Analytics workspace",
+          "correct": true
+        },
+        {
+          "label": "Azure Blueprints",
+          "correct": false
+        },
+        {
+          "label": "Azure Migrate",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "PL-300",
+      "text": "Quel langage sert à créer des mesures calculées dans Power BI ?",
+      "explanation": "DAX (Data Analysis Expressions) crée les mesures et colonnes calculées. M est utilisé dans Power Query.",
+      "choices": [
+        {
+          "label": "M",
+          "correct": false
+        },
+        {
+          "label": "SQL",
+          "correct": false
+        },
+        {
+          "label": "Python",
+          "correct": false
+        },
+        {
+          "label": "DAX",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "PL-300",
+      "text": "Dans quel outil nettoyez-vous et transformez-vous les données avant le chargement ?",
+      "explanation": "Power Query applique les étapes de transformation avant le chargement dans le modèle.",
+      "choices": [
+        {
+          "label": "Power Query",
+          "correct": true
+        },
+        {
+          "label": "Vue Rapport",
+          "correct": false
+        },
+        {
+          "label": "Power BI Service",
+          "correct": false
+        },
+        {
+          "label": "Vue Modèle",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "PL-300",
+      "text": "Quel schéma de modélisation est recommandé pour les performances ?",
+      "explanation": "Le schéma en étoile (une table de faits, des tables de dimensions) simplifie DAX et accélère les requêtes.",
+      "choices": [
+        {
+          "label": "Schéma en étoile",
+          "correct": true
+        },
+        {
+          "label": "Table unique dénormalisée",
+          "correct": false
+        },
+        {
+          "label": "Schéma en flocon systématique",
+          "correct": false
+        },
+        {
+          "label": "Relations plusieurs-à-plusieurs partout",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "PL-300",
+      "text": "Quelle fonctionnalité limite les lignes visibles selon l’utilisateur connecté ?",
+      "explanation": "La RLS filtre les données selon des rôles définis avec des expressions DAX.",
+      "choices": [
+        {
+          "label": "Info-bulles",
+          "correct": false
+        },
+        {
+          "label": "Sécurité au niveau des lignes (RLS)",
+          "correct": true
+        },
+        {
+          "label": "Signets",
+          "correct": false
+        },
+        {
+          "label": "Paramètres What-if",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "PL-300",
+      "text": "Quel visuel montre la contribution de chaque étape entre une valeur de départ et une valeur finale ?",
+      "explanation": "Le graphique en cascade montre les hausses et baisses successives qui expliquent un total.",
+      "choices": [
+        {
+          "label": "Carte",
+          "correct": false
+        },
+        {
+          "label": "Jauge",
+          "correct": false
+        },
+        {
+          "label": "Graphique en cascade",
+          "correct": true
+        },
+        {
+          "label": "Nuage de points",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel service AWS fournit un stockage objet hautement durable ?",
+      "explanation": "Amazon S3 stocke des objets avec une durabilité de onze 9 (99,999999999 %).",
+      "choices": [
+        {
+          "label": "AWS Storage Gateway",
+          "correct": false
+        },
+        {
+          "label": "Amazon S3",
+          "correct": true
+        },
+        {
+          "label": "Amazon EBS",
+          "correct": false
+        },
+        {
+          "label": "Amazon EFS",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Selon le modèle de responsabilité partagée, qui gère la sécurité physique des datacenters ?",
+      "explanation": "AWS est responsable de la sécurité « du » cloud : installations physiques, matériel, réseau.",
+      "choices": [
+        {
+          "label": "AWS",
+          "correct": true
+        },
+        {
+          "label": "Le client",
+          "correct": false
+        },
+        {
+          "label": "Le partenaire APN",
+          "correct": false
+        },
+        {
+          "label": "Le fournisseur Internet",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel service permet de payer moins cher en s’engageant sur une consommation sur 1 ou 3 ans ?",
+      "explanation": "Les Savings Plans et les instances réservées offrent une remise contre un engagement de 1 ou 3 ans.",
+      "choices": [
+        {
+          "label": "Savings Plans",
+          "correct": true
+        },
+        {
+          "label": "Instances Spot",
+          "correct": false
+        },
+        {
+          "label": "AWS Free Tier",
+          "correct": false
+        },
+        {
+          "label": "AWS Budgets",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quels services aident à surveiller et auditer un compte AWS ? (2 réponses)",
+      "explanation": "CloudTrail enregistre les appels API (audit) et CloudWatch collecte métriques, journaux et alarmes.",
+      "choices": [
+        {
+          "label": "Amazon Route 53",
+          "correct": false
+        },
+        {
+          "label": "AWS Snowball",
+          "correct": false
+        },
+        {
+          "label": "AWS CloudTrail",
+          "correct": true
+        },
+        {
+          "label": "Amazon CloudWatch",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel service permet de lancer du code sans gérer de serveurs ?",
+      "explanation": "Lambda exécute du code en réponse à des événements, facturé à l’exécution, sans serveur à gérer.",
+      "choices": [
+        {
+          "label": "AWS Lambda",
+          "correct": true
+        },
+        {
+          "label": "Amazon EC2",
+          "correct": false
+        },
+        {
+          "label": "Amazon Lightsail",
+          "correct": false
+        },
+        {
+          "label": "AWS Outposts",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel est le meilleur moyen de sécuriser le compte root ?",
+      "explanation": "Bonne pratique : MFA sur le root, pas de clés d’accès, et utilisation d’utilisateurs IAM ou IAM Identity Center au quotidien.",
+      "choices": [
+        {
+          "label": "Partager ses identifiants avec l’équipe",
+          "correct": false
+        },
+        {
+          "label": "Créer des clés d’accès pour lui",
+          "correct": false
+        },
+        {
+          "label": "Désactiver CloudTrail",
+          "correct": false
+        },
+        {
+          "label": "Activer la MFA et ne pas l’utiliser au quotidien",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel service AWS est un réseau de diffusion de contenu (CDN) ?",
+      "explanation": "CloudFront met en cache le contenu dans des emplacements périphériques proches des utilisateurs.",
+      "choices": [
+        {
+          "label": "Amazon VPC",
+          "correct": false
+        },
+        {
+          "label": "Amazon CloudFront",
+          "correct": true
+        },
+        {
+          "label": "AWS Direct Connect",
+          "correct": false
+        },
+        {
+          "label": "Elastic Load Balancing",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CLF-C02",
+      "text": "Quel outil donne des recommandations sur les coûts, la sécurité et la performance ?",
+      "explanation": "Trusted Advisor analyse le compte et recommande des améliorations selon les bonnes pratiques AWS.",
+      "choices": [
+        {
+          "label": "AWS Config",
+          "correct": false
+        },
+        {
+          "label": "Amazon Inspector",
+          "correct": false
+        },
+        {
+          "label": "AWS Trusted Advisor",
+          "correct": true
+        },
+        {
+          "label": "AWS Artifact",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Une base de données doit rester disponible si une zone de disponibilité tombe. Que choisir ?",
+      "explanation": "RDS Multi-AZ maintient une instance de secours synchrone dans une autre AZ, avec basculement automatique.",
+      "choices": [
+        {
+          "label": "Instance EC2 avec base locale",
+          "correct": false
+        },
+        {
+          "label": "Amazon S3",
+          "correct": false
+        },
+        {
+          "label": "Amazon RDS Multi-AZ",
+          "correct": true
+        },
+        {
+          "label": "RDS avec réplica en lecture dans la même AZ",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Des instances dans un sous-réseau privé doivent télécharger des mises à jour sur Internet. Quelle solution ?",
+      "explanation": "La passerelle NAT permet le trafic sortant vers Internet tout en bloquant les connexions entrantes.",
+      "choices": [
+        {
+          "label": "Une passerelle NAT dans un sous-réseau public",
+          "correct": true
+        },
+        {
+          "label": "Une Internet Gateway attachée au sous-réseau privé",
+          "correct": false
+        },
+        {
+          "label": "Un VPC endpoint S3",
+          "correct": false
+        },
+        {
+          "label": "Un peering VPC",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Quel service découple deux composants avec une file de messages ?",
+      "explanation": "SQS est une file de messages managée qui découple producteurs et consommateurs.",
+      "choices": [
+        {
+          "label": "AWS Step Functions",
+          "correct": false
+        },
+        {
+          "label": "Amazon SQS",
+          "correct": true
+        },
+        {
+          "label": "Amazon SNS",
+          "correct": false
+        },
+        {
+          "label": "Amazon Kinesis Video",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Quelles options réduisent la latence de lecture d’une base relationnelle très sollicitée ? (2 réponses)",
+      "explanation": "Les réplicas en lecture répartissent les lectures ; ElastiCache met en cache les résultats fréquents.",
+      "choices": [
+        {
+          "label": "Amazon ElastiCache",
+          "correct": true
+        },
+        {
+          "label": "Réduire la taille de l’instance",
+          "correct": false
+        },
+        {
+          "label": "Désactiver les sauvegardes",
+          "correct": false
+        },
+        {
+          "label": "Réplicas en lecture",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Quelle classe S3 convient à des données d’accès imprévisible ?",
+      "explanation": "Intelligent-Tiering déplace automatiquement les objets entre niveaux selon leur fréquence d’accès.",
+      "choices": [
+        {
+          "label": "S3 One Zone-IA",
+          "correct": false
+        },
+        {
+          "label": "S3 Standard uniquement",
+          "correct": false
+        },
+        {
+          "label": "S3 Intelligent-Tiering",
+          "correct": true
+        },
+        {
+          "label": "S3 Glacier Deep Archive",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SAA-C03",
+      "text": "Quel service répartit le trafic HTTP/HTTPS selon le chemin de l’URL ?",
+      "explanation": "L’ALB fonctionne en couche 7 et route selon l’hôte, le chemin ou les en-têtes.",
+      "choices": [
+        {
+          "label": "Network Load Balancer",
+          "correct": false
+        },
+        {
+          "label": "Gateway Load Balancer",
+          "correct": false
+        },
+        {
+          "label": "Classic DNS",
+          "correct": false
+        },
+        {
+          "label": "Application Load Balancer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "À quelle couche OSI fonctionne un commutateur (switch) classique ?",
+      "explanation": "Un switch de couche 2 commute les trames selon les adresses MAC.",
+      "choices": [
+        {
+          "label": "Couche 2 – Liaison de données",
+          "correct": true
+        },
+        {
+          "label": "Couche 1 – Physique",
+          "correct": false
+        },
+        {
+          "label": "Couche 3 – Réseau",
+          "correct": false
+        },
+        {
+          "label": "Couche 4 – Transport",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Combien d’adresses hôtes utilisables offre un réseau /26 ?",
+      "explanation": "Un /26 laisse 6 bits hôtes : 2^6 = 64 adresses, moins réseau et broadcast = 62.",
+      "choices": [
+        {
+          "label": "126",
+          "correct": false
+        },
+        {
+          "label": "62",
+          "correct": true
+        },
+        {
+          "label": "64",
+          "correct": false
+        },
+        {
+          "label": "30",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quel protocole de routage utilise l’algorithme de Dijkstra (SPF) ?",
+      "explanation": "OSPF est un protocole à état de liens qui calcule les meilleurs chemins avec SPF.",
+      "choices": [
+        {
+          "label": "EIGRP",
+          "correct": false
+        },
+        {
+          "label": "BGP",
+          "correct": false
+        },
+        {
+          "label": "OSPF",
+          "correct": true
+        },
+        {
+          "label": "RIP",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quelle est la distance administrative par défaut d’OSPF ?",
+      "explanation": "OSPF = 110, EIGRP interne = 90, RIP = 120, route statique = 1.",
+      "choices": [
+        {
+          "label": "110",
+          "correct": true
+        },
+        {
+          "label": "90",
+          "correct": false
+        },
+        {
+          "label": "120",
+          "correct": false
+        },
+        {
+          "label": "1",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quel protocole empêche les boucles de couche 2 ?",
+      "explanation": "STP bloque des ports redondants pour obtenir une topologie sans boucle.",
+      "choices": [
+        {
+          "label": "CDP",
+          "correct": false
+        },
+        {
+          "label": "DHCP",
+          "correct": false
+        },
+        {
+          "label": "Spanning Tree Protocol (STP)",
+          "correct": true
+        },
+        {
+          "label": "HSRP",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quelles affirmations décrivent un lien trunk 802.1Q ? (2 réponses)",
+      "explanation": "Un trunk transporte plusieurs VLAN en ajoutant une étiquette 802.1Q, sauf pour le VLAN natif.",
+      "choices": [
+        {
+          "label": "Il transporte plusieurs VLAN",
+          "correct": true
+        },
+        {
+          "label": "Il ajoute une étiquette (tag) aux trames",
+          "correct": true
+        },
+        {
+          "label": "Il ne transporte qu’un seul VLAN",
+          "correct": false
+        },
+        {
+          "label": "Il chiffre les trames",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quelle commande affiche le résumé des interfaces et de leurs adresses IP sur un routeur Cisco ?",
+      "explanation": "« show ip interface brief » liste interfaces, adresses IP et états.",
+      "choices": [
+        {
+          "label": "show cdp neighbors",
+          "correct": false
+        },
+        {
+          "label": "show ip interface brief",
+          "correct": true
+        },
+        {
+          "label": "show running-config vlan",
+          "correct": false
+        },
+        {
+          "label": "show mac address-table",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "200-301",
+      "text": "Quel type de NAT associe plusieurs adresses privées à une seule adresse publique grâce aux ports ?",
+      "explanation": "Le PAT différencie les sessions par numéro de port source.",
+      "choices": [
+        {
+          "label": "NAT dynamique sans surcharge",
+          "correct": false
+        },
+        {
+          "label": "NAT64",
+          "correct": false
+        },
+        {
+          "label": "PAT (NAT overload)",
+          "correct": true
+        },
+        {
+          "label": "NAT statique",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Un email imitant la banque d’un employé pour voler ses identifiants est une attaque de…",
+      "explanation": "Le phishing utilise l’ingénierie sociale pour obtenir des informations sensibles.",
+      "choices": [
+        {
+          "label": "Injection SQL",
+          "correct": false
+        },
+        {
+          "label": "Attaque par force brute",
+          "correct": false
+        },
+        {
+          "label": "Phishing",
+          "correct": true
+        },
+        {
+          "label": "DDoS",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quel principe consiste à n’accorder que les droits strictement nécessaires ?",
+      "explanation": "Le moindre privilège limite les droits au strict nécessaire pour réduire la surface d’attaque.",
+      "choices": [
+        {
+          "label": "Défense en profondeur",
+          "correct": false
+        },
+        {
+          "label": "Séparation des tâches",
+          "correct": false
+        },
+        {
+          "label": "Non-répudiation",
+          "correct": false
+        },
+        {
+          "label": "Moindre privilège",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quel algorithme est un chiffrement symétrique ?",
+      "explanation": "AES utilise la même clé pour chiffrer et déchiffrer. RSA et ECC sont asymétriques.",
+      "choices": [
+        {
+          "label": "ECC",
+          "correct": false
+        },
+        {
+          "label": "Diffie-Hellman",
+          "correct": false
+        },
+        {
+          "label": "AES",
+          "correct": true
+        },
+        {
+          "label": "RSA",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quels éléments sont des facteurs d’authentification distincts ? (2 réponses)",
+      "explanation": "La MFA combine des catégories différentes : connaissance, possession, inhérence.",
+      "choices": [
+        {
+          "label": "Un mot de passe (ce que je sais)",
+          "correct": true
+        },
+        {
+          "label": "Une empreinte digitale (ce que je suis)",
+          "correct": true
+        },
+        {
+          "label": "Un deuxième mot de passe",
+          "correct": false
+        },
+        {
+          "label": "Un code PIN et un mot de passe",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quel outil centralise et corrèle les journaux de sécurité pour détecter des incidents ?",
+      "explanation": "Un SIEM agrège les journaux, les corrèle et déclenche des alertes.",
+      "choices": [
+        {
+          "label": "VPN",
+          "correct": false
+        },
+        {
+          "label": "WAF",
+          "correct": false
+        },
+        {
+          "label": "DLP",
+          "correct": false
+        },
+        {
+          "label": "SIEM",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quelle mesure garantit l’intégrité d’un fichier téléchargé ?",
+      "explanation": "Une empreinte identique prouve que le fichier n’a pas été modifié.",
+      "choices": [
+        {
+          "label": "Le chiffrer avec AES",
+          "correct": false
+        },
+        {
+          "label": "Le renommer",
+          "correct": false
+        },
+        {
+          "label": "Comparer son empreinte (hash) SHA-256",
+          "correct": true
+        },
+        {
+          "label": "Le compresser",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quelle attaque insère du code malveillant dans une requête de base de données ?",
+      "explanation": "L’injection SQL exploite des entrées non validées pour modifier une requête.",
+      "choices": [
+        {
+          "label": "Rainbow table",
+          "correct": false
+        },
+        {
+          "label": "Injection SQL",
+          "correct": true
+        },
+        {
+          "label": "Cross-site request forgery",
+          "correct": false
+        },
+        {
+          "label": "Usurpation ARP",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "SY0-701",
+      "text": "Quel plan décrit comment reprendre les systèmes IT après un sinistre ?",
+      "explanation": "Le DRP définit les procédures de restauration des systèmes, avec objectifs RTO et RPO.",
+      "choices": [
+        {
+          "label": "Politique d’usage acceptable",
+          "correct": false
+        },
+        {
+          "label": "Accord de non-divulgation",
+          "correct": false
+        },
+        {
+          "label": "Plan de formation",
+          "correct": false
+        },
+        {
+          "label": "Plan de reprise d’activité (DRP)",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "N10-009",
+      "text": "Quel port utilise HTTPS par défaut ?",
+      "explanation": "HTTPS utilise TCP 443 ; HTTP 80, SSH 22, RDP 3389.",
+      "choices": [
+        {
+          "label": "3389",
+          "correct": false
+        },
+        {
+          "label": "443",
+          "correct": true
+        },
+        {
+          "label": "80",
+          "correct": false
+        },
+        {
+          "label": "22",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "N10-009",
+      "text": "Quel protocole attribue automatiquement des adresses IP ?",
+      "explanation": "DHCP distribue adresse IP, masque, passerelle et serveurs DNS.",
+      "choices": [
+        {
+          "label": "DNS",
+          "correct": false
+        },
+        {
+          "label": "ARP",
+          "correct": false
+        },
+        {
+          "label": "SNMP",
+          "correct": false
+        },
+        {
+          "label": "DHCP",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "N10-009",
+      "text": "Quel enregistrement DNS associe un nom à une adresse IPv6 ?",
+      "explanation": "A = IPv4, AAAA = IPv6, MX = messagerie, CNAME = alias.",
+      "choices": [
+        {
+          "label": "A",
+          "correct": false
+        },
+        {
+          "label": "MX",
+          "correct": false
+        },
+        {
+          "label": "CNAME",
+          "correct": false
+        },
+        {
+          "label": "AAAA",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "N10-009",
+      "text": "Quelle topologie relie chaque appareil à un point central ?",
+      "explanation": "En étoile, chaque appareil est relié à un switch ou hub central.",
+      "choices": [
+        {
+          "label": "Bus",
+          "correct": false
+        },
+        {
+          "label": "Anneau",
+          "correct": false
+        },
+        {
+          "label": "Maillée",
+          "correct": false
+        },
+        {
+          "label": "Étoile",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "N10-009",
+      "text": "Quelle norme Wi-Fi est appelée Wi-Fi 6 ?",
+      "explanation": "802.11ax = Wi-Fi 6 ; 802.11ac = Wi-Fi 5 ; 802.11n = Wi-Fi 4.",
+      "choices": [
+        {
+          "label": "802.11ax",
+          "correct": true
+        },
+        {
+          "label": "802.11ac",
+          "correct": false
+        },
+        {
+          "label": "802.11n",
+          "correct": false
+        },
+        {
+          "label": "802.11g",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quel service Google Cloud est un entrepôt de données serverless pour l’analyse ?",
+      "explanation": "BigQuery analyse des pétaoctets de données en SQL sans infrastructure à gérer.",
+      "choices": [
+        {
+          "label": "Cloud SQL",
+          "correct": false
+        },
+        {
+          "label": "Firestore",
+          "correct": false
+        },
+        {
+          "label": "Cloud Storage",
+          "correct": false
+        },
+        {
+          "label": "BigQuery",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quel service exécute des conteneurs sans gérer de cluster ?",
+      "explanation": "Cloud Run exécute des conteneurs serverless avec mise à l’échelle automatique.",
+      "choices": [
+        {
+          "label": "Bare Metal Solution",
+          "correct": false
+        },
+        {
+          "label": "Cloud Run",
+          "correct": true
+        },
+        {
+          "label": "Compute Engine",
+          "correct": false
+        },
+        {
+          "label": "Google Kubernetes Engine Standard",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quel est le premier niveau de la hiérarchie des ressources Google Cloud ?",
+      "explanation": "Hiérarchie : Organisation > Dossiers > Projets > Ressources.",
+      "choices": [
+        {
+          "label": "Projet",
+          "correct": false
+        },
+        {
+          "label": "Dossier",
+          "correct": false
+        },
+        {
+          "label": "Ressource",
+          "correct": false
+        },
+        {
+          "label": "Organisation",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quels sont des avantages de la modernisation vers le cloud ? (2 réponses)",
+      "explanation": "Le cloud apporte élasticité et rapidité de mise sur le marché, sans gestion de matériel.",
+      "choices": [
+        {
+          "label": "Plus de maintenance matérielle",
+          "correct": false
+        },
+        {
+          "label": "Mise à l’échelle à la demande",
+          "correct": true
+        },
+        {
+          "label": "Innovation plus rapide",
+          "correct": true
+        },
+        {
+          "label": "Achat de serveurs plus fréquent",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quel service gère les identités et les autorisations sur Google Cloud ?",
+      "explanation": "Cloud IAM définit qui (identité) a quel rôle sur quelle ressource.",
+      "choices": [
+        {
+          "label": "IAM",
+          "correct": true
+        },
+        {
+          "label": "Cloud Armor",
+          "correct": false
+        },
+        {
+          "label": "Cloud CDN",
+          "correct": false
+        },
+        {
+          "label": "Pub/Sub",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "CDL",
+      "text": "Quel produit permet de créer des modèles de ML sans écrire de code avancé ?",
+      "explanation": "Vertex AI AutoML entraîne des modèles à partir de données étiquetées avec peu de code.",
+      "choices": [
+        {
+          "label": "Cloud Functions",
+          "correct": false
+        },
+        {
+          "label": "Dataflow",
+          "correct": false
+        },
+        {
+          "label": "Cloud Spanner",
+          "correct": false
+        },
+        {
+          "label": "Vertex AI AutoML",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Quel mot-clé Java 17 permet de restreindre les classes pouvant hériter d’une classe ?",
+      "explanation": "Une classe sealed liste ses sous-classes autorisées avec permits.",
+      "choices": [
+        {
+          "label": "sealed",
+          "correct": true
+        },
+        {
+          "label": "final",
+          "correct": false
+        },
+        {
+          "label": "static",
+          "correct": false
+        },
+        {
+          "label": "record",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Que produit ce code : var list = List.of(1, 2, 3); list.add(4); ?",
+      "explanation": "List.of() crée une liste immuable ; add() lève UnsupportedOperationException.",
+      "choices": [
+        {
+          "label": "La liste [1, 2, 3, 4]",
+          "correct": false
+        },
+        {
+          "label": "NullPointerException",
+          "correct": false
+        },
+        {
+          "label": "UnsupportedOperationException à l’exécution",
+          "correct": true
+        },
+        {
+          "label": "Erreur de compilation",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Quelles affirmations sur un record sont vraies ? (2 réponses)",
+      "explanation": "Un record est implicitement final, ses composants sont final, et il génère accesseurs, equals, hashCode et toString. Il ne peut pas étendre de classe.",
+      "choices": [
+        {
+          "label": "equals() et hashCode() sont générés",
+          "correct": true
+        },
+        {
+          "label": "Il peut étendre une autre classe",
+          "correct": false
+        },
+        {
+          "label": "Il ne peut pas avoir de méthode",
+          "correct": false
+        },
+        {
+          "label": "Ses champs sont implicitement final",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Quelle opération de Stream est terminale ?",
+      "explanation": "collect, forEach, reduce, count sont terminales ; map, filter, sorted sont intermédiaires.",
+      "choices": [
+        {
+          "label": "collect()",
+          "correct": true
+        },
+        {
+          "label": "map()",
+          "correct": false
+        },
+        {
+          "label": "filter()",
+          "correct": false
+        },
+        {
+          "label": "sorted()",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Quelle interface fonctionnelle prend un T et renvoie un boolean ?",
+      "explanation": "Predicate<T>.test(T) renvoie un boolean.",
+      "choices": [
+        {
+          "label": "Predicate<T>",
+          "correct": true
+        },
+        {
+          "label": "Supplier<T>",
+          "correct": false
+        },
+        {
+          "label": "Consumer<T>",
+          "correct": false
+        },
+        {
+          "label": "Function<T, R>",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "1Z0-829",
+      "text": "Quel est le résultat de : String s = \"java\"; s.toUpperCase(); System.out.println(s); ?",
+      "explanation": "String est immuable ; le résultat de toUpperCase() n’est pas réaffecté.",
+      "choices": [
+        {
+          "label": "JAVA",
+          "correct": false
+        },
+        {
+          "label": "Erreur de compilation",
+          "correct": false
+        },
+        {
+          "label": "null",
+          "correct": false
+        },
+        {
+          "label": "java",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "220-1101",
+      "text": "Quel type de mémoire est volatile ?",
+      "explanation": "La RAM perd son contenu à la coupure de courant.",
+      "choices": [
+        {
+          "label": "SSD",
+          "correct": false
+        },
+        {
+          "label": "ROM",
+          "correct": false
+        },
+        {
+          "label": "HDD",
+          "correct": false
+        },
+        {
+          "label": "RAM",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "220-1101",
+      "text": "Quel connecteur transmet à la fois vidéo et audio numériques ?",
+      "explanation": "HDMI transporte vidéo et audio numériques ; VGA est analogique et vidéo seule.",
+      "choices": [
+        {
+          "label": "DVI-A",
+          "correct": false
+        },
+        {
+          "label": "RJ-11",
+          "correct": false
+        },
+        {
+          "label": "HDMI",
+          "correct": true
+        },
+        {
+          "label": "VGA",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "220-1101",
+      "text": "Quel niveau RAID offre la mise en miroir sans parité ?",
+      "explanation": "RAID 1 duplique les données sur deux disques.",
+      "choices": [
+        {
+          "label": "RAID 1",
+          "correct": true
+        },
+        {
+          "label": "RAID 0",
+          "correct": false
+        },
+        {
+          "label": "RAID 5",
+          "correct": false
+        },
+        {
+          "label": "RAID 6",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "examCode": "220-1101",
+      "text": "Une imprimante laser produit des pages qui bavent. Quel composant est en cause ?",
+      "explanation": "Le fuser chauffe et fixe le toner ; s’il est défaillant, le toner n’adhère pas.",
+      "choices": [
+        {
+          "label": "Le tambour",
+          "correct": false
+        },
+        {
+          "label": "Le bac papier",
+          "correct": false
+        },
+        {
+          "label": "Le câble USB",
+          "correct": false
+        },
+        {
+          "label": "L’unité de fusion (fuser)",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "examCode": "220-1101",
+      "text": "Quel port utilise RDP ?",
+      "explanation": "Remote Desktop Protocol utilise TCP 3389.",
+      "choices": [
+        {
+          "label": "3389",
+          "correct": true
+        },
+        {
+          "label": "443",
+          "correct": false
+        },
+        {
+          "label": "25",
+          "correct": false
+        },
+        {
+          "label": "110",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

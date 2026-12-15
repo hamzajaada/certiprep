@@ -3,14 +3,15 @@ import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import ExamTable from '../components/ui/ExamTable'
-import { Loader, LevelBadge, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, Loader, LevelBadge, VendorMark } from '../components/ui/Misc'
 import NotFound from './NotFound'
 
 export default function CertificationDetail() {
   const { certId } = useParams()
-  const { data: cert, loading } = useFetch(() => catalogService.getCertification(certId), [certId])
+  const { data: cert, loading, error } = useFetch(() => catalogService.getCertification(certId), [certId])
 
   if (loading) return <Loader />
+  if (error && error.status !== 404) return <ApiErrorBox error={error} />
   if (!cert) return <NotFound />
 
   return (

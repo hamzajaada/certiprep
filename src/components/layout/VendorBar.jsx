@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { vendors } from '../../data/vendors'
+import { catalogService } from '../../services/catalogService'
+import { useFetch } from '../../utils/useFetch'
 
 // Seconde barre « Practice Exams » façon ExamCollection
 export default function VendorBar() {
+  const vendors = useFetch(() => catalogService.getVendors()).data ?? []
   return (
     <div className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 text-sm">

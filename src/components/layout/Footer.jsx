@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import { vendors } from '../../data/vendors'
-import { exams } from '../../data/exams'
+import { catalogService } from '../../services/catalogService'
+import { useFetch } from '../../utils/useFetch'
 import Logo from './Logo'
 
 export default function Footer() {
-  const popular = exams.filter((e) => e.popular).slice(0, 8)
+  const vendors = useFetch(() => catalogService.getVendors()).data ?? []
+  const popular = (useFetch(() => catalogService.getPopularExams()).data ?? []).slice(0, 8)
   return (
     <footer className="mt-16 bg-navy-900 text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">

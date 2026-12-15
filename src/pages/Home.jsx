@@ -3,7 +3,7 @@ import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import SearchBar from '../components/ui/SearchBar'
 import ExamTable from '../components/ui/ExamTable'
-import { Loader, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, Loader, VendorMark } from '../components/ui/Misc'
 import { useAuth } from '../context/AuthContext'
 
 const steps = [
@@ -62,6 +62,8 @@ export default function Home() {
         </div>
         {vendors.loading ? (
           <Loader />
+        ) : vendors.error ? (
+          <ApiErrorBox error={vendors.error} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {vendors.data.map((v) => (
@@ -80,7 +82,7 @@ export default function Home() {
       {/* Examens populaires */}
       <section className="mx-auto max-w-7xl px-4">
         <h2 className="mb-6 text-2xl font-bold text-navy-900">Examens les plus populaires</h2>
-        {popular.loading ? <Loader /> : <ExamTable exams={popular.data} showVendor />}
+        {popular.loading ? <Loader /> : <ExamTable exams={popular.data ?? []} showVendor />}
       </section>
 
       {/* Comment ça marche */}

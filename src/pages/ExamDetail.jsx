@@ -4,7 +4,7 @@ import { useFetch } from '../utils/useFetch'
 import { formatDate, formatDuration } from '../utils/format'
 import { SECONDS_PER_QUESTION } from '../utils/scoring'
 import Breadcrumb from '../components/ui/Breadcrumb'
-import { FavoriteButton, LevelBadge, Loader, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, FavoriteButton, LevelBadge, Loader, VendorMark } from '../components/ui/Misc'
 import NotFound from './NotFound'
 
 export default function ExamDetail() {
@@ -13,6 +13,7 @@ export default function ExamDetail() {
   const questions = useFetch(() => catalogService.getQuestions(code), [code])
 
   if (exam.loading) return <Loader />
+  if (exam.error && exam.error.status !== 404) return <ApiErrorBox error={exam.error} />
   if (!exam.data) return <NotFound />
 
   const e = exam.data
@@ -67,7 +68,7 @@ export default function ExamDetail() {
               <Loader />
             ) : available ? (
               <div className="space-y-4">
-                {questions.data.slice(0, 2).map((q, i) => (
+                {(questions.data ?? []).slice(0, 2).map((q, i) => (
                   <div key={q.id} className="card p-5">
                     <p className="text-xs font-semibold text-slate-400 uppercase">Question {i + 1} · {q.type === 'MULTIPLE' ? 'Choix multiple' : 'Choix unique'}</p>
                     <p className="mt-1 font-medium text-slate-800">{q.text}</p>

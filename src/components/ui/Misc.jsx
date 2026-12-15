@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { levelLabels } from '../../data/certifications'
+import { levelLabels } from '../../utils/labels'
 import { useAuth } from '../../context/AuthContext'
 
 export function Loader({ label = 'Chargement…' }) {
@@ -7,6 +7,18 @@ export function Loader({ label = 'Chargement…' }) {
     <div className="flex items-center justify-center gap-3 py-20 text-slate-500" role="status">
       <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-orange-500" />
       {label}
+    </div>
+  )
+}
+
+export function ApiErrorBox({ error }) {
+  return (
+    <div className="mx-auto max-w-xl px-4 py-16">
+      <div className="card border-red-200 px-6 py-10 text-center">
+        <p className="text-lg font-semibold text-red-700">Chargement impossible</p>
+        <p className="mt-1 text-sm text-slate-600">{error?.message ?? 'Erreur inconnue.'}</p>
+        <button onClick={() => window.location.reload()} className="btn-outline mt-5">Réessayer</button>
+      </div>
     </div>
   )
 }

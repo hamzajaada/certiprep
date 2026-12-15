@@ -45,11 +45,15 @@ export default function Login() {
           {loading ? 'Connexion…' : 'Se connecter'}
         </button>
       </form>
-      <div className="mt-5 rounded-md bg-blue-50 px-3 py-2 text-xs text-blue-800">
-        Compte de démonstration : <strong>demo@certiprep.ma</strong> / <strong>demo123</strong>
-        <button type="button" onClick={() => setForm({ email: 'demo@certiprep.ma', password: 'demo123' })} className="ml-2 font-semibold underline">
-          Remplir
-        </button>
+      <div className="mt-5 space-y-1 rounded-md bg-blue-50 px-3 py-2 text-xs text-blue-800">
+        <p>
+          Utilisateur démo : <strong>demo@certiprep.ma</strong> / <strong>demo123</strong>
+          <button type="button" onClick={() => setForm({ email: 'demo@certiprep.ma', password: 'demo123' })} className="ml-2 font-semibold underline">Remplir</button>
+        </p>
+        <p>
+          Administrateur : <strong>admin@certiprep.ma</strong> / <strong>admin123</strong>
+          <button type="button" onClick={() => setForm({ email: 'admin@certiprep.ma', password: 'admin123' })} className="ml-2 font-semibold underline">Remplir</button>
+        </p>
       </div>
       <p className="mt-5 text-center text-sm text-slate-600">
         Pas encore de compte ? <Link to="/register" state={location.state} className="link">Inscrivez-vous</Link>

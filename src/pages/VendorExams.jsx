@@ -3,15 +3,16 @@ import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import ExamTable from '../components/ui/ExamTable'
-import { Loader, LevelBadge, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, Loader, LevelBadge, VendorMark } from '../components/ui/Misc'
 import NotFound from './NotFound'
 
 // Page inspirée de examcollection.com/microsoft_exams.html
 export default function VendorExams() {
   const { vendorId } = useParams()
-  const { data: vendor, loading } = useFetch(() => catalogService.getVendor(vendorId), [vendorId])
+  const { data: vendor, loading, error } = useFetch(() => catalogService.getVendor(vendorId), [vendorId])
 
   if (loading) return <Loader />
+  if (error && error.status !== 404) return <ApiErrorBox error={error} />
   if (!vendor) return <NotFound />
 
   const withQuestions = vendor.exams.filter((e) => e.questionCount > 0)

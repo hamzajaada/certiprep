@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import Breadcrumb from '../components/ui/Breadcrumb'
-import { Loader, VendorMark } from '../components/ui/Misc'
+import { ApiErrorBox, Loader, VendorMark } from '../components/ui/Misc'
 
 export default function Vendors() {
-  const { data, loading } = useFetch(() => catalogService.getVendors())
+  const { data, loading, error } = useFetch(() => catalogService.getVendors())
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
@@ -15,6 +15,8 @@ export default function Vendors() {
 
       {loading ? (
         <Loader />
+      ) : error ? (
+        <ApiErrorBox error={error} />
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((v) => (

@@ -1,6 +1,14 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminRoute from './components/AdminRoute'
+import AdminLayout from './components/admin/AdminLayout'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminVendors from './pages/admin/AdminVendors'
+import AdminCertifications from './pages/admin/AdminCertifications'
+import AdminExams from './pages/admin/AdminExams'
+import AdminQuestions from './pages/admin/AdminQuestions'
+import AdminUsers from './pages/admin/AdminUsers'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -30,6 +38,18 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Interface d'administration (rôle ADMIN) */}
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="vendors" element={<AdminVendors />} />
+            <Route path="certifications" element={<AdminCertifications />} />
+            <Route path="exams" element={<AdminExams />} />
+            <Route path="questions" element={<AdminQuestions />} />
+            <Route path="users" element={<AdminUsers />} />
+          </Route>
+        </Route>
 
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
