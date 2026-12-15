@@ -7,8 +7,10 @@ import { formatDuration } from '../utils/format'
 import { Loader } from '../components/ui/Misc'
 import Modal from '../components/ui/Modal'
 import Logo from '../components/layout/Logo'
+import { useTranslation } from 'react-i18next'
 
 export default function ExamSession() {
+  const { t } = useTranslation()
   const { code } = useParams()
   const [params] = useSearchParams()
   const mode = params.get('mode') === 'exam' ? 'EXAM' : 'PRACTICE'
@@ -75,13 +77,13 @@ export default function ExamSession() {
   useEffect(() => {
     if (!isExam || loading) return
     const id = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
           clearInterval(id)
           finishRef.current()
           return 0
         }
-        return t - 1
+        return prev - 1
       })
     }, 1000)
     return () => clearInterval(id)
@@ -93,12 +95,12 @@ export default function ExamSession() {
   const answeredCount = useMemo(() => Object.values(answers).filter((a) => a.selected.length > 0).length, [answers])
   const unanswered = questions.length - answeredCount
 
-  if (loading) return <Loader label="Préparation de l'examen…" />
+  if (loading) return <Loader label={t('session.preparing')} />
   if (!exam || questions.length === 0) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <p className="text-lg font-semibold">Aucune question disponible pour cet examen.</p>
-        <Link to={`/exams/${code}`} className="btn-primary mt-6">Retour à l'examen</Link>
+        <p className="text-lg font-semibold">{t('session.noQuestions')}</p>
+        <Link to={`/exams/${code}`} className="btn-primary mt-6">{t('session.backToExam')}</Link>
       </div>
     )
   }
@@ -157,15 +159,15 @@ export default function ExamSession() {
           <Logo />
           <div className="hidden min-w-0 flex-1 sm:block">
             <p className="truncate text-sm font-semibold">{exam.code} — {exam.title}</p>
-            <p className="text-xs text-slate-400">{isExam ? 'Mode Examen' : 'Mode Entraînement'}</p>
+            <p className="text-xs text-slate-400">{isExam ? t('exam.examMode') : t('exam.practiceMode')}</p>
           </div>
           {isExam && (
             <div className={`rounded-md px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${lowTime ? 'animate-pulse bg-red-600' : 'bg-white/10'}`} aria-live="polite">
               ⏱ {formatDuration(timeLeft)}
             </div>
           )}
-          <button onClick={() => setConfirmQuit(true)} className="ml-auto rounded-md px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 sm:ml-0">
-            Quitter
+          <button onClick={() => setConfirmQuit(true)} className="ms-auto rounded-md px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 sm:ms-0">
+            {t('session.quit')}
           </button>
         </div>
         {/* Progression */}
@@ -177,7 +179,7 @@ export default function ExamSession() {
       {saveError && (
         <div role="alert" className="mx-auto mt-4 max-w-6xl px-4">
           <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
-            Le résultat n'a pas pu être enregistré : {saveError} Vos réponses sont conservées, réessayez « Terminer ».
+            {t('session.saveError', { error: saveError })}
           </p>
         </div>
       )}
@@ -187,17 +189,17 @@ export default function ExamSession() {
         <main className="card p-6 sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <p className="text-sm font-semibold text-slate-500">
-              Question {index + 1} / {questions.length}
-              <span className="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
-                {question.type === 'MULTIPLE' ? `Choix multiple (${question.choices.filter((c) => c.correct).length})` : 'Choix unique'}
+              {t('session.progress', { n: index + 1, total: questions.length })}
+              <span className="ms-2 rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+                {question.type === 'MULTIPLE' ? t('session.multipleCount', { n: question.choices.filter((c) => c.correct).length }) : t('exam.single')}
               </span>
             </p>
             <button onClick={toggleMark} className={`rounded-md px-3 py-1.5 text-sm font-medium ${current.marked ? 'bg-amber-100 text-amber-800' : 'text-slate-500 hover:bg-slate-100'}`} aria-pressed={current.marked}>
-              {current.marked ? '⚑ Marquée' : '⚐ Marquer à revoir'}
+              {current.marked ? t('session.marked') : t('session.mark')}
             </button>
           </div>
 
-          <h1 className="mt-4 text-lg font-semibold text-navy-900 sm:text-xl">{question.text}</h1>
+          <h1 dir="auto" className="mt-4 text-lg font-semibold text-navy-900 sm:text-xl">{question.text}</h1>
 
           <ul className="mt-6 space-y-3" role={question.type === 'SINGLE' ? 'radiogroup' : 'group'}>
             {question.choices.map((choice) => {
@@ -209,12 +211,12 @@ export default function ExamSession() {
                     disabled={isChecked}
                     role={question.type === 'SINGLE' ? 'radio' : 'checkbox'}
                     aria-checked={selected}
-                    className={`flex w-full items-start gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${choiceClass(choice)}`}
+                    className={`flex w-full items-start gap-3 rounded-lg border-2 px-4 py-3 text-start transition ${choiceClass(choice)}`}
                   >
                     <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center border-2 text-xs font-bold uppercase ${question.type === 'SINGLE' ? 'rounded-full' : 'rounded'} ${selected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 text-slate-500'}`}>
                       {choice.id}
                     </span>
-                    <span className="text-slate-800">{choice.label}</span>
+                    <span dir="auto" className="text-slate-800">{choice.label}</span>
                   </button>
                 </li>
               )
@@ -223,26 +225,26 @@ export default function ExamSession() {
 
           {/* Correction immédiate (mode Entraînement) */}
           {isChecked && (
-            <div className={`mt-6 rounded-lg border-l-4 p-4 ${correctNow ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`} role="status">
+            <div className={`mt-6 rounded-lg border-s-4 p-4 ${correctNow ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`} role="status">
               <p className={`font-bold ${correctNow ? 'text-green-700' : 'text-red-700'}`}>
-                {correctNow ? '✓ Bonne réponse' : `✗ Mauvaise réponse — bonne réponse : ${question.choices.filter((c) => c.correct).map((c) => c.id.toUpperCase()).join(', ')}`}
+                {correctNow ? t('session.correct') : t('session.wrong', { answer: question.choices.filter((c) => c.correct).map((c) => c.id.toUpperCase()).join(', ') })}
               </p>
-              <p className="mt-1 text-sm text-slate-700">{question.explanation}</p>
+              <p dir="auto" className="mt-1 text-sm text-slate-700">{question.explanation}</p>
             </div>
           )}
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-6">
-            <button onClick={() => goTo(index - 1)} disabled={index === 0} className="btn-outline">← Précédent</button>
+            <button onClick={() => goTo(index - 1)} disabled={index === 0} className="btn-outline">{t('session.previous')}</button>
             <div className="flex gap-2">
               {!isExam && !isChecked && (
                 <button onClick={() => setChecked((c) => ({ ...c, [question.id]: true }))} disabled={current.selected.length === 0} className="btn-secondary">
-                  Vérifier
+                  {t('session.check')}
                 </button>
               )}
               {isLast ? (
-                <button onClick={() => setConfirmFinish(true)} className="btn-primary">Terminer {isExam ? "l'examen" : "l'entraînement"}</button>
+                <button onClick={() => setConfirmFinish(true)} className="btn-primary">{isExam ? t('session.finishExam') : t('session.finishPractice')}</button>
               ) : (
-                <button onClick={() => goTo(index + 1)} className="btn-primary">Suivant →</button>
+                <button onClick={() => goTo(index + 1)} className="btn-primary">{t('session.next')}</button>
               )}
             </div>
           </div>
@@ -250,55 +252,55 @@ export default function ExamSession() {
 
         {/* Grille de navigation */}
         <aside className="card h-fit p-5 lg:sticky lg:top-20">
-          <p className="text-sm font-semibold text-navy-900">Navigation</p>
-          <p className="text-xs text-slate-500">{answeredCount} / {questions.length} répondues</p>
+          <p className="text-sm font-semibold text-navy-900">{t('session.navigation')}</p>
+          <p className="text-xs text-slate-500">{t('session.answeredCount', { n: answeredCount, total: questions.length })}</p>
           <div className="mt-4 grid grid-cols-6 gap-2 lg:grid-cols-5">
             {questions.map((q, i) => (
-              <button key={q.id} onClick={() => goTo(i)} className={`relative h-9 rounded border text-sm font-semibold ${navClass(q, i)}`} aria-label={`Aller à la question ${i + 1}`}>
+              <button key={q.id} onClick={() => goTo(i)} className={`relative h-9 rounded border text-sm font-semibold ${navClass(q, i)}`} aria-label={t('session.goTo', { n: i + 1 })}>
                 {i + 1}
-                {answers[q.id]?.marked && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />}
+                {answers[q.id]?.marked && <span className="absolute -top-1 -end-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />}
               </button>
             ))}
           </div>
           <ul className="mt-4 space-y-1 text-xs text-slate-500">
-            <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-blue-600" /> Répondue</li>
-            {!isExam && <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-green-500" /> Juste / <span className="h-3 w-3 rounded bg-red-500" /> Fausse</li>}
-            <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-400" /> Marquée à revoir</li>
+            <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-blue-600" /> {t('session.legendAnswered')}</li>
+            {!isExam && <li className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-green-500" /> {t('session.legendRight')} / <span className="h-3 w-3 rounded bg-red-500" /> {t('session.legendWrong')}</li>}
+            <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-400" /> {t('session.legendMarked')}</li>
           </ul>
-          <button onClick={() => setConfirmFinish(true)} className="btn-primary mt-5 w-full">Terminer</button>
+          <button onClick={() => setConfirmFinish(true)} className="btn-primary mt-5 w-full">{t('session.finish')}</button>
         </aside>
       </div>
 
       <Modal
         open={confirmFinish}
-        title={isExam ? "Terminer l'examen ?" : "Terminer l'entraînement ?"}
+        title={isExam ? t('session.confirmExam') : t('session.confirmPractice')}
         onClose={() => setConfirmFinish(false)}
         actions={
           <>
-            <button className="btn-outline" onClick={() => setConfirmFinish(false)}>Continuer</button>
-            <button className="btn-primary" onClick={finish}>Voir mon résultat</button>
+            <button className="btn-outline" onClick={() => setConfirmFinish(false)}>{t('session.continue')}</button>
+            <button className="btn-primary" onClick={finish}>{t('session.seeResult')}</button>
           </>
         }
       >
         {unanswered > 0 ? (
-          <p><strong className="text-red-600">{unanswered} question(s) sans réponse</strong> seront comptées comme fausses.</p>
+          <p><strong className="text-red-600">{t('session.unanswered', { n: unanswered })}</strong> {t('session.unansweredSuffix')}</p>
         ) : (
-          <p>Vous avez répondu à toutes les questions.</p>
+          <p>{t('session.allAnswered')}</p>
         )}
       </Modal>
 
       <Modal
         open={confirmQuit}
-        title="Quitter la session ?"
+        title={t('session.quitTitle')}
         onClose={() => setConfirmQuit(false)}
         actions={
           <>
-            <button className="btn-outline" onClick={() => setConfirmQuit(false)}>Rester</button>
-            <button className="btn bg-red-600 text-white hover:bg-red-700" onClick={() => navigate(`/exams/${exam.code}`)}>Quitter sans enregistrer</button>
+            <button className="btn-outline" onClick={() => setConfirmQuit(false)}>{t('session.stay')}</button>
+            <button className="btn bg-red-600 text-white hover:bg-red-700" onClick={() => navigate(`/exams/${exam.code}`)}>{t('session.quitNoSave')}</button>
           </>
         }
       >
-        Vos réponses ne seront pas enregistrées.
+        {t('session.quitText')}
       </Modal>
     </div>
   )

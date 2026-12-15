@@ -6,8 +6,10 @@ import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import { formatDateTime, formatDuration } from '../utils/format'
 import { ApiErrorBox, EmptyState, Loader, StatCard, VendorMark } from '../components/ui/Misc'
+import { useTranslation } from 'react-i18next'
 
 export default function Dashboard() {
+  const { t } = useTranslation()
   const { user, favorites, toggleFavorite } = useAuth()
   const stats = useFetch(() => attemptService.getStats(), [user.id])
   const history = useFetch(() => attemptService.getByUser(), [user.id])
@@ -23,38 +25,38 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-navy-900">Bonjour {user.fullName.split(' ')[0]}</h1>
-      <p className="text-slate-600">Voici votre progression sur CertiPrep.</p>
+      <h1 className="text-3xl font-extrabold text-navy-900">{t('dashboard.hello', { name: user.fullName.split(' ')[0] })}</h1>
+      <p className="text-slate-600">{t('dashboard.intro')}</p>
 
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <StatCard label="Tentatives" value={s.count} hint={`${s.examsTried} examen(s) différent(s)`} />
-        <StatCard label="Score moyen" value={`${s.average} %`} accent="text-blue-700" />
-        <StatCard label="Meilleur score" value={`${s.best} %`} accent="text-green-600" />
-        <StatCard label="Taux de réussite" value={`${s.passRate} %`} accent="text-orange-600" />
-        <StatCard label="Temps d'entraînement" value={formatDuration(s.timeSpent)} />
+        <StatCard label={t('dashboard.attempts')} value={s.count} hint={t('dashboard.examsTried', { n: s.examsTried })} />
+        <StatCard label={t('dashboard.average')} value={`${s.average} %`} accent="text-blue-700" />
+        <StatCard label={t('dashboard.best')} value={`${s.best} %`} accent="text-green-600" />
+        <StatCard label={t('dashboard.passRate')} value={`${s.passRate} %`} accent="text-orange-600" />
+        <StatCard label={t('dashboard.time')} value={formatDuration(s.timeSpent)} />
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
         {/* Historique */}
         <section>
-          <h2 className="mb-4 text-xl font-bold text-navy-900">Historique des tentatives</h2>
+          <h2 className="mb-4 text-xl font-bold text-navy-900">{t('dashboard.history')}</h2>
           {history.data.length === 0 ? (
             <EmptyState
-              title="Aucune tentative pour le moment"
-              text="Lancez votre premier examen d'entraînement pour voir vos résultats ici."
-              action={<Link to="/vendors" className="btn-primary">Parcourir les examens</Link>}
+              title={t('dashboard.emptyTitle')}
+              text={t('dashboard.emptyText')}
+              action={<Link to="/vendors" className="btn-primary">{t('dashboard.browse')}</Link>}
             />
           ) : (
             <div className="card overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-start text-sm">
                 <thead className="bg-navy-800 text-xs text-white uppercase">
                   <tr>
-                    <th className="px-4 py-3">Date</th>
-                    <th className="px-4 py-3">Examen</th>
-                    <th className="hidden px-4 py-3 sm:table-cell">Mode</th>
-                    <th className="px-4 py-3 text-center">Score</th>
-                    <th className="hidden px-4 py-3 md:table-cell">Durée</th>
-                    <th className="px-4 py-3" aria-label="Action" />
+                    <th className="px-4 py-3">{t('dashboard.date')}</th>
+                    <th className="px-4 py-3">{t('dashboard.exam')}</th>
+                    <th className="hidden px-4 py-3 sm:table-cell">{t('dashboard.mode')}</th>
+                    <th className="px-4 py-3 text-center">{t('dashboard.score')}</th>
+                    <th className="hidden px-4 py-3 md:table-cell">{t('dashboard.duration')}</th>
+                    <th className="px-4 py-3" aria-label={t('table.action')} />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -67,15 +69,15 @@ export default function Dashboard() {
                       </td>
                       <td className="hidden px-4 py-3 sm:table-cell">
                         <span className={`rounded px-2 py-0.5 text-xs font-semibold ${a.mode === 'EXAM' ? 'bg-navy-800 text-white' : 'bg-slate-100 text-slate-700'}`}>
-                          {a.mode === 'EXAM' ? 'Examen' : 'Entraînement'}
+                          {a.mode === 'EXAM' ? t('dashboard.modeExam') : t('dashboard.modePractice')}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-center">
                         <span className={`font-bold ${a.passed ? 'text-green-600' : 'text-red-600'}`}>{a.score} %</span>
                       </td>
                       <td className="hidden px-4 py-3 text-slate-500 md:table-cell">{formatDuration(a.timeSpentSec)}</td>
-                      <td className="px-4 py-3 text-right">
-                        <Link to={`/results/${a.id}`} className="link text-xs">Voir</Link>
+                      <td className="px-4 py-3 text-end">
+                        <Link to={`/results/${a.id}`} className="link text-xs">{t('dashboard.view')}</Link>
                       </td>
                     </tr>
                   ))}
@@ -88,11 +90,11 @@ export default function Dashboard() {
         <div className="space-y-8">
           {/* Favoris */}
           <section>
-            <h2 className="mb-4 text-xl font-bold text-navy-900">Mes favoris</h2>
+            <h2 className="mb-4 text-xl font-bold text-navy-900">{t('dashboard.favorites')}</h2>
             {favs.loading ? (
               <Loader />
             ) : !favs.data?.length ? (
-              <p className="card p-5 text-sm text-slate-500">Ajoutez des examens à vos favoris depuis leur page de détail.</p>
+              <p className="card p-5 text-sm text-slate-500">{t('dashboard.favoritesEmpty')}</p>
             ) : (
               <ul className="space-y-2">
                 {favs.data.map((e) => (
@@ -102,7 +104,7 @@ export default function Dashboard() {
                       <p className="font-bold text-blue-700">{e.code}</p>
                       <p className="truncate text-xs text-slate-500">{e.title}</p>
                     </Link>
-                    <button onClick={() => toggleFavorite(e.code)} className="text-lg text-amber-500 hover:text-slate-400" aria-label={`Retirer ${e.code} des favoris`}>★</button>
+                    <button onClick={() => toggleFavorite(e.code)} className="text-lg text-amber-500 hover:text-slate-400" aria-label={t('dashboard.removeFavorite', { code: e.code })}>★</button>
                   </li>
                 ))}
               </ul>
@@ -112,7 +114,7 @@ export default function Dashboard() {
           {/* Suggestions */}
           {suggestions.length > 0 && (
             <section>
-              <h2 className="mb-4 text-xl font-bold text-navy-900">À essayer ensuite</h2>
+              <h2 className="mb-4 text-xl font-bold text-navy-900">{t('dashboard.next')}</h2>
               <ul className="space-y-2">
                 {suggestions.map((e) => (
                   <li key={e.code}>

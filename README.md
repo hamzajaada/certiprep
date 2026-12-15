@@ -61,6 +61,16 @@ L'adresse de l'API se règle dans `.env` (copie de `.env.example`) : `VITE_API_U
 - Banque de questions par examen : choix A à F, une ou plusieurs bonnes réponses, explication
 - Utilisateurs : changer le rôle, supprimer un compte
 
+## Langues (français, anglais, arabe)
+
+- Sélecteur **FR / EN / ع** dans le bandeau du haut et dans la barre latérale de l'administration. Le choix est gardé dans le navigateur ; à la première visite, la langue du navigateur est utilisée.
+- L'arabe s'affiche **de droite à gauche** (`<html dir="rtl">`, classes Tailwind logiques `ms-`, `pe-`, `text-start`…) avec la police Cairo.
+- Traductions : `src/i18n/locales/fr.json`, `en.json`, `ar.json` (bibliothèque i18next). Les trois fichiers ont les mêmes clés.
+- Les messages d'erreur du serveur (en français) sont traduits côté front grâce aux clés `errors.server.*`.
+- Le contenu de la base (titres d'examens, questions, explications) reste dans la langue où l'administrateur l'a saisi.
+
+Ajouter un texte : créez la clé dans les trois fichiers JSON, puis utilisez `const { t } = useTranslation()` et `{t('ma.cle')}` dans le composant.
+
 ## API REST (résumé)
 
 | Méthode | Route | Accès |
@@ -97,6 +107,7 @@ backend/src/main/java/ma/emsi/certiprep/
 
 ```
 src/
+├── i18n/          configuration i18next + locales/fr.json, en.json, ar.json
 ├── services/      api.js (fetch + JWT), catalogService, authService, attemptService, favoriteService, adminService
 ├── context/       AuthContext (utilisateur, rôle, favoris)
 ├── components/    layout, ui, admin (AdminLayout, CrudPage), ProtectedRoute, AdminRoute

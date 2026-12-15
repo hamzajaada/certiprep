@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { formatDate, initials } from '../utils/format'
 import Breadcrumb from '../components/ui/Breadcrumb'
+import { useTranslation } from 'react-i18next'
 
 export default function Profile() {
+  const { t } = useTranslation()
   const { user, updateProfile } = useAuth()
   const [form, setForm] = useState({ fullName: user.fullName, email: user.email, currentPassword: '', newPassword: '' })
   const [message, setMessage] = useState(null)
@@ -18,7 +20,7 @@ export default function Profile() {
     try {
       await updateProfile(form)
       setForm((f) => ({ ...f, currentPassword: '', newPassword: '' }))
-      setMessage({ type: 'ok', text: 'Profil mis à jour.' })
+      setMessage({ type: 'ok', text: t('profile.updated') })
     } catch (err) {
       setMessage({ type: 'error', text: err.message })
     } finally {
@@ -28,13 +30,13 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Breadcrumb items={[{ label: 'Mon profil' }]} />
+      <Breadcrumb items={[{ label: t('nav.profile') }]} />
 
       <div className="card mt-4 flex items-center gap-4 p-6">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-orange-500 text-2xl font-bold text-white">{initials(user.fullName)}</span>
         <div>
           <h1 className="text-2xl font-extrabold text-navy-900">{user.fullName}</h1>
-          <p className="text-sm text-slate-500">{user.email} · membre depuis le {formatDate(user.createdAt)}</p>
+          <p className="text-sm text-slate-500">{t('profile.memberSince', { email: user.email, date: formatDate(user.createdAt) })}</p>
         </div>
       </div>
 
@@ -45,30 +47,30 @@ export default function Profile() {
           </p>
         )}
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-3 font-bold text-navy-900">Informations personnelles</legend>
+          <legend className="mb-3 font-bold text-navy-900">{t('profile.personal')}</legend>
           <div>
-            <label htmlFor="fullName" className="label">Nom complet</label>
+            <label htmlFor="fullName" className="label">{t('auth.fullName')}</label>
             <input id="fullName" name="fullName" className="input" value={form.fullName} onChange={onChange} />
           </div>
           <div>
-            <label htmlFor="email" className="label">Email</label>
+            <label htmlFor="email" className="label">{t('auth.email')}</label>
             <input id="email" name="email" type="email" className="input" value={form.email} onChange={onChange} />
           </div>
         </fieldset>
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-1 font-bold text-navy-900">Changer le mot de passe</legend>
-          <p className="text-xs text-slate-500 sm:col-span-2">Laissez vide pour conserver le mot de passe actuel.</p>
+          <legend className="mb-1 font-bold text-navy-900">{t('profile.changePassword')}</legend>
+          <p className="text-xs text-slate-500 sm:col-span-2">{t('profile.keepEmpty')}</p>
           <div>
-            <label htmlFor="currentPassword" className="label">Mot de passe actuel</label>
+            <label htmlFor="currentPassword" className="label">{t('profile.currentPassword')}</label>
             <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" className="input" value={form.currentPassword} onChange={onChange} />
           </div>
           <div>
-            <label htmlFor="newPassword" className="label">Nouveau mot de passe</label>
+            <label htmlFor="newPassword" className="label">{t('profile.newPassword')}</label>
             <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" className="input" value={form.newPassword} onChange={onChange} />
           </div>
         </fieldset>
         <div className="flex justify-end">
-          <button type="submit" disabled={loading} className="btn-primary">{loading ? 'Enregistrement…' : 'Enregistrer'}</button>
+          <button type="submit" disabled={loading} className="btn-primary">{loading ? t('common.saving') : t('common.save')}</button>
         </div>
       </form>
     </div>

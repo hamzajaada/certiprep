@@ -1,23 +1,25 @@
 import { Link } from 'react-router-dom'
-import { levelLabels } from '../../utils/labels'
 import { useAuth } from '../../context/AuthContext'
+import { useTranslation } from 'react-i18next'
 
-export function Loader({ label = 'Chargement…' }) {
+export function Loader({ label }) {
+  const { t } = useTranslation()
   return (
     <div className="flex items-center justify-center gap-3 py-20 text-slate-500" role="status">
       <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-orange-500" />
-      {label}
+      {label ?? t('common.loading')}
     </div>
   )
 }
 
 export function ApiErrorBox({ error }) {
+  const { t } = useTranslation()
   return (
     <div className="mx-auto max-w-xl px-4 py-16">
       <div className="card border-red-200 px-6 py-10 text-center">
-        <p className="text-lg font-semibold text-red-700">Chargement impossible</p>
-        <p className="mt-1 text-sm text-slate-600">{error?.message ?? 'Erreur inconnue.'}</p>
-        <button onClick={() => window.location.reload()} className="btn-outline mt-5">Réessayer</button>
+        <p className="text-lg font-semibold text-red-700">{t('common.loadError')}</p>
+        <p className="mt-1 text-sm text-slate-600">{error?.message ?? t('common.unknownError')}</p>
+        <button onClick={() => window.location.reload()} className="btn-outline mt-5">{t('common.retry')}</button>
       </div>
     </div>
   )
@@ -41,9 +43,10 @@ const levelStyles = {
 }
 
 export function LevelBadge({ level }) {
+  const { t } = useTranslation()
   return (
     <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${levelStyles[level]}`}>
-      {levelLabels[level]}
+      {t(`levels.${level}`)}
     </span>
   )
 }
@@ -68,11 +71,12 @@ export function StatCard({ label, value, hint, accent = 'text-navy-900' }) {
 }
 
 export function FavoriteButton({ code, className = '' }) {
+  const { t } = useTranslation()
   const { user, favorites, toggleFavorite } = useAuth()
   if (!user) {
     return (
-      <Link to="/login" className={`btn-outline ${className}`} title="Connectez-vous pour ajouter aux favoris">
-        ☆ Favori
+      <Link to="/login" className={`btn-outline ${className}`} title={t('favorites.loginToAdd')}>
+        {t('favorites.short')}
       </Link>
     )
   }
@@ -83,17 +87,18 @@ export function FavoriteButton({ code, className = '' }) {
       aria-pressed={active}
       className={`btn ${active ? 'border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100' : 'btn-outline'} ${className}`}
     >
-      {active ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}
+      {active ? t('favorites.inList') : t('favorites.add')}
     </button>
   )
 }
 
 export function ScoreRing({ score, passed, size = 140 }) {
+  const { t } = useTranslation()
   const r = 52
   const c = 2 * Math.PI * r
   const color = passed ? '#16a34a' : '#dc2626'
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Score ${score} %`}>
+    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={t('result.scoreAria', { score })}>
       <circle cx="60" cy="60" r={r} fill="none" stroke="#e2e8f0" strokeWidth="10" />
       <circle
         cx="60" cy="60" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"

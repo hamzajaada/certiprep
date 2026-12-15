@@ -6,8 +6,10 @@ import { SECONDS_PER_QUESTION } from '../utils/scoring'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import { ApiErrorBox, FavoriteButton, LevelBadge, Loader, VendorMark } from '../components/ui/Misc'
 import NotFound from './NotFound'
+import { useTranslation } from 'react-i18next'
 
 export default function ExamDetail() {
+  const { t } = useTranslation()
   const { code } = useParams()
   const exam = useFetch(() => catalogService.getExam(code), [code])
   const questions = useFetch(() => catalogService.getQuestions(code), [code])
@@ -21,12 +23,12 @@ export default function ExamDetail() {
   const simulation = formatDuration(e.questionCount * SECONDS_PER_QUESTION)
 
   const infos = [
-    ['Questions disponibles', available ? e.questionCount : '—'],
-    ['Durée examen officiel', `${e.durationMinutes} min`],
-    ['Durée de la simulation', available ? simulation : '—'],
-    ['Score de réussite', `${e.passingScore} %`],
-    ['Famille', e.family],
-    ['Mis à jour', formatDate(e.updatedAt)],
+    [t('exam.info.questions'), available ? e.questionCount : '—'],
+    [t('exam.info.officialDuration'), t('common.minutes', { n: e.durationMinutes })],
+    [t('exam.info.simulationDuration'), available ? simulation : '—'],
+    [t('exam.info.passingScore'), `${e.passingScore} %`],
+    [t('exam.info.family'), e.family],
+    [t('exam.info.updated'), formatDate(e.updatedAt)],
   ]
 
   return (
@@ -63,29 +65,29 @@ export default function ExamDetail() {
 
           {/* Aperçu des questions */}
           <section className="mt-8">
-            <h2 className="mb-4 text-xl font-bold text-navy-900">Aperçu des questions</h2>
+            <h2 className="mb-4 text-xl font-bold text-navy-900">{t('exam.preview')}</h2>
             {questions.loading ? (
               <Loader />
             ) : available ? (
               <div className="space-y-4">
                 {(questions.data ?? []).slice(0, 2).map((q, i) => (
                   <div key={q.id} className="card p-5">
-                    <p className="text-xs font-semibold text-slate-400 uppercase">Question {i + 1} · {q.type === 'MULTIPLE' ? 'Choix multiple' : 'Choix unique'}</p>
-                    <p className="mt-1 font-medium text-slate-800">{q.text}</p>
+                    <p className="text-xs font-semibold text-slate-400 uppercase">{t('exam.questionLabel', { n: i + 1 })} · {q.type === 'MULTIPLE' ? t('exam.multiple') : t('exam.single')}</p>
+                    <p dir="auto" className="mt-1 font-medium text-slate-800">{q.text}</p>
                     <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
                       {q.choices.map((c) => (
-                        <li key={c.id} className="flex gap-2"><span className="font-semibold uppercase">{c.id}.</span>{c.label}</li>
+                        <li key={c.id} className="flex gap-2"><span className="font-semibold uppercase">{c.id}.</span><span dir="auto">{c.label}</span></li>
                       ))}
                     </ul>
                   </div>
                 ))}
                 <p className="text-sm text-slate-500">
-                  Les réponses et explications s'affichent pendant l'entraînement. {e.questionCount - 2 > 0 && `+ ${e.questionCount - 2} autres questions.`}
+                  {t('exam.previewNote')} {e.questionCount - 2 > 0 && t('exam.moreQuestions', { n: e.questionCount - 2 })}
                 </p>
               </div>
             ) : (
               <div className="card p-6 text-slate-600">
-                La banque de questions de cet examen est en préparation. Revenez bientôt ou ajoutez-le à vos favoris.
+                {t('exam.inPreparation')}
               </div>
             )}
           </section>
@@ -95,17 +97,17 @@ export default function ExamDetail() {
         <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
           <ModeCard
             to={`/exams/${e.code}/session?mode=practice`}
-            title="Mode Entraînement"
-            text="Vérifiez chaque réponse et lisez l'explication immédiatement. Sans limite de temps."
-            cta="Commencer l'entraînement"
+            title={t('exam.practiceMode')}
+            text={t('exam.practiceText')}
+            cta={t('exam.practiceCta')}
             primary
             disabled={!available}
           />
           <ModeCard
             to={`/exams/${e.code}/session?mode=exam`}
-            title="Mode Examen"
-            text={`Conditions réelles : questions mélangées, minuteur de ${available ? simulation : '—'}, correction à la fin.`}
-            cta="Lancer l'examen"
+            title={t('exam.examMode')}
+            text={t('exam.examText', { time: available ? simulation : '—' })}
+            cta={t('exam.examCta')}
             disabled={!available}
           />
           <FavoriteButton code={e.code} className="w-full" />
@@ -116,12 +118,13 @@ export default function ExamDetail() {
 }
 
 function ModeCard({ to, title, text, cta, primary, disabled }) {
+  const { t } = useTranslation()
   return (
     <div className={`card p-5 ${primary ? 'border-orange-300 ring-1 ring-orange-200' : ''}`}>
       <h3 className="font-bold text-navy-900">{title}</h3>
       <p className="mt-1 text-sm text-slate-600">{text}</p>
       {disabled ? (
-        <button disabled className={`${primary ? 'btn-primary' : 'btn-secondary'} mt-4 w-full`}>Bientôt disponible</button>
+        <button disabled className={`${primary ? 'btn-primary' : 'btn-secondary'} mt-4 w-full`}>{t('exam.soon')}</button>
       ) : (
         <Link to={to} className={`${primary ? 'btn-primary' : 'btn-secondary'} mt-4 w-full`}>{cta}</Link>
       )}

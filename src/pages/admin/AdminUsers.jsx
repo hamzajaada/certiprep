@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react'
 import { adminService } from '../../services/adminService'
 import { useAuth } from '../../context/AuthContext'
 import { formatDate, initials } from '../../utils/format'
-import { roleLabels } from '../../utils/labels'
+import { roles } from '../../utils/labels'
+import { Trans } from 'react-i18next'
 import { Loader } from '../../components/ui/Misc'
 import Modal from '../../components/ui/Modal'
+import { useTranslation } from 'react-i18next'
 
 export default function AdminUsers() {
+  const { t } = useTranslation()
   const { user: me } = useAuth()
   const [users, setUsers] = useState(null)
   const [error, setError] = useState('')
@@ -38,17 +41,17 @@ export default function AdminUsers() {
     }
   }
 
-  const t = query.trim().toLowerCase()
-  const visible = (users ?? []).filter((u) => !t || `${u.fullName} ${u.email}`.toLowerCase().includes(t))
+  const term = query.trim().toLowerCase()
+  const visible = (users ?? []).filter((u) => !term || `${u.fullName} ${u.email}`.toLowerCase().includes(term))
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-navy-900">Utilisateurs</h1>
-          <p className="text-sm text-slate-500">Changer un rôle ou supprimer un compte (ses tentatives sont supprimées avec lui).</p>
+          <h1 className="text-2xl font-extrabold text-navy-900">{t('admin.nav.users')}</h1>
+          <p className="text-sm text-slate-500">{t('adminUsers.intro')}</p>
         </div>
-        <input type="search" placeholder="Nom ou email…" value={query} onChange={(e) => setQuery(e.target.value)} className="input w-64" />
+        <input type="search" placeholder={t('adminUsers.search')} value={query} onChange={(e) => setQuery(e.target.value)} className="input w-64" />
       </div>
 
       {error && (
@@ -61,13 +64,13 @@ export default function AdminUsers() {
         {users === null ? (
           <Loader />
         ) : (
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
               <tr>
-                <th className="px-4 py-3">Utilisateur</th>
-                <th className="px-4 py-3">Inscrit le</th>
-                <th className="px-4 py-3">Rôle</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-4 py-3">{t('adminUsers.user')}</th>
+                <th className="px-4 py-3">{t('adminUsers.registered')}</th>
+                <th className="px-4 py-3">{t('adminUsers.role')}</th>
+                <th className="px-4 py-3 text-end">{t('crud.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -77,20 +80,20 @@ export default function AdminUsers() {
                     <div className="flex items-center gap-3">
                       <span className={`grid h-9 w-9 place-items-center rounded-full text-xs font-bold text-white ${u.role === 'ADMIN' ? 'bg-navy-800' : 'bg-orange-500'}`}>{initials(u.fullName)}</span>
                       <div>
-                        <p className="font-semibold text-navy-900">{u.fullName} {u.id === me.id && <span className="text-xs font-normal text-slate-400">(vous)</span>}</p>
+                        <p className="font-semibold text-navy-900">{u.fullName} {u.id === me.id && <span className="text-xs font-normal text-slate-400">{t('adminUsers.you')}</span>}</p>
                         <p className="text-xs text-slate-500">{u.email}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3 text-slate-500">{formatDate(u.createdAt)}</td>
                   <td className="px-4 py-3">
-                    <select value={u.role} disabled={u.id === me.id} onChange={(e) => changeRole(u, e.target.value)} className="input w-40 py-1 disabled:bg-slate-100" aria-label={`Rôle de ${u.fullName}`}>
-                      {Object.entries(roleLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    <select value={u.role} disabled={u.id === me.id} onChange={(e) => changeRole(u, e.target.value)} className="input w-40 py-1 disabled:bg-slate-100" aria-label={t('adminUsers.roleOf', { name: u.fullName })}>
+                      {roles.map((r) => <option key={r} value={r}>{t(`roles.${r}`)}</option>)}
                     </select>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3 text-end">
                     {u.id !== me.id && (
-                      <button onClick={() => setToDelete(u)} className="text-xs font-medium text-red-600 hover:underline">Supprimer</button>
+                      <button onClick={() => setToDelete(u)} className="text-xs font-medium text-red-600 hover:underline">{t('crud.delete')}</button>
                     )}
                   </td>
                 </tr>
@@ -102,16 +105,16 @@ export default function AdminUsers() {
 
       <Modal
         open={!!toDelete}
-        title="Supprimer ce compte ?"
+        title={t('adminUsers.deleteTitle')}
         onClose={() => setToDelete(null)}
         actions={
           <>
-            <button className="btn-outline" onClick={() => setToDelete(null)}>Annuler</button>
-            <button className="btn bg-red-600 text-white hover:bg-red-700" onClick={confirmDelete}>Supprimer</button>
+            <button className="btn-outline" onClick={() => setToDelete(null)}>{t('crud.cancel')}</button>
+            <button className="btn bg-red-600 text-white hover:bg-red-700" onClick={confirmDelete}>{t('crud.delete')}</button>
           </>
         }
       >
-        Le compte de <strong>{toDelete?.fullName}</strong> et toutes ses tentatives seront supprimés définitivement.
+        <Trans i18nKey="adminUsers.deleteText" values={{ name: toDelete?.fullName ?? '' }} components={{ 1: <strong /> }} />
       </Modal>
     </div>
   )

@@ -5,8 +5,10 @@ import Breadcrumb from '../components/ui/Breadcrumb'
 import ExamTable from '../components/ui/ExamTable'
 import { ApiErrorBox, Loader, LevelBadge, VendorMark } from '../components/ui/Misc'
 import NotFound from './NotFound'
+import { useTranslation } from 'react-i18next'
 
 export default function CertificationDetail() {
+  const { t } = useTranslation()
   const { certId } = useParams()
   const { data: cert, loading, error } = useFetch(() => catalogService.getCertification(certId), [certId])
 
@@ -29,9 +31,9 @@ export default function CertificationDetail() {
         </div>
       </div>
 
-      <h2 className="mt-8 mb-1 text-xl font-bold text-navy-900">Examens requis</h2>
+      <h2 className="mt-8 mb-1 text-xl font-bold text-navy-900">{t('cert.required')}</h2>
       <p className="mb-4 text-sm text-slate-500">
-        {cert.exams.length === 1 ? 'Un examen à réussir' : `${cert.exams.length} examens à réussir`} pour obtenir cette certification.
+        {t('cert.requiredCount', { n: cert.exams.length })}
       </p>
       <ExamTable exams={cert.exams} />
     </div>

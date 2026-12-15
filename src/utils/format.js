@@ -1,9 +1,12 @@
+import { currentLocale } from '../i18n'
+
+// Les dates suivent la langue choisie (fr-FR, en-GB, ar-MA)
 export function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+  return new Date(iso).toLocaleDateString(currentLocale(), { day: '2-digit', month: 'short', year: 'numeric' })
 }
 
 export function formatDateTime(iso) {
-  return new Date(iso).toLocaleString('fr-FR', {
+  return new Date(iso).toLocaleString(currentLocale(), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',

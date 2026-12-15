@@ -3,15 +3,17 @@ import { catalogService } from '../services/catalogService'
 import { useFetch } from '../utils/useFetch'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import { ApiErrorBox, Loader, VendorMark } from '../components/ui/Misc'
+import { useTranslation } from 'react-i18next'
 
 export default function Vendors() {
+  const { t } = useTranslation()
   const { data, loading, error } = useFetch(() => catalogService.getVendors())
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <Breadcrumb items={[{ label: 'Tous les fournisseurs' }]} />
-      <h1 className="mt-4 text-3xl font-extrabold text-navy-900">Tous les fournisseurs</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">Choisissez un fournisseur pour voir ses certifications et ses examens d'entraînement.</p>
+      <Breadcrumb items={[{ label: t('vendors.all') }]} />
+      <h1 className="mt-4 text-3xl font-extrabold text-navy-900">{t('vendors.all')}</h1>
+      <p className="mt-2 max-w-2xl text-slate-600">{t('vendors.intro')}</p>
 
       {loading ? (
         <Loader />
@@ -27,8 +29,8 @@ export default function Vendors() {
               </div>
               <p className="mt-4 flex-1 text-sm text-slate-600">{v.description}</p>
               <div className="mt-5 flex gap-6 border-t border-slate-100 pt-4 text-sm">
-                <span><strong className="text-navy-900">{v.certificationCount}</strong> certifications</span>
-                <span><strong className="text-navy-900">{v.examCount}</strong> examens</span>
+                <span><strong className="text-navy-900">{v.certificationCount}</strong> {t('vendors.certCount')}</span>
+                <span><strong className="text-navy-900">{v.examCount}</strong> {t('vendors.examCount')}</span>
               </div>
             </Link>
           ))}

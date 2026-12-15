@@ -1,10 +1,3 @@
-export const levelLabels = {
-  FUNDAMENTALS: 'Fondamental',
-  ASSOCIATE: 'Associé',
-  PROFESSIONAL: 'Professionnel',
-  EXPERT: 'Expert',
-}
-
-export const levels = Object.keys(levelLabels)
-
-export const roleLabels = { USER: 'Utilisateur', ADMIN: 'Administrateur' }
+// Les libellés des niveaux et rôles sont traduits via les clés levels.* et roles.*
+export const levels = ['FUNDAMENTALS', 'ASSOCIATE', 'PROFESSIONAL', 'EXPERT']
+export const roles = ['USER', 'ADMIN']
