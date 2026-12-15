@@ -309,7 +309,10 @@
     "quitTitle": "Quitter la session ?",
     "stay": "Rester",
     "quitNoSave": "Quitter sans enregistrer",
-    "quitText": "Vos réponses ne seront pas enregistrées."
+    "quitText": "Vos réponses ne seront pas enregistrées.",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "fullscreenHint": "Plein écran (touche F)"
   },
   "dashboard": {
     "hello": "Bonjour {{name}}",

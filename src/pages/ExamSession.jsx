@@ -4,6 +4,7 @@ import { catalogService } from '../services/catalogService'
 import { attemptService } from '../services/attemptService'
 import { isAnswerCorrect, shuffle, SECONDS_PER_QUESTION } from '../utils/scoring'
 import { formatDuration } from '../utils/format'
+import { useFullscreen } from '../utils/useFullscreen'
 import { Loader } from '../components/ui/Misc'
 import Modal from '../components/ui/Modal'
 import Logo from '../components/layout/Logo'
@@ -27,6 +28,7 @@ export default function ExamSession() {
   const [confirmFinish, setConfirmFinish] = useState(false)
   const [confirmQuit, setConfirmQuit] = useState(false)
   const [saveError, setSaveError] = useState('')
+  const fullscreen = useFullscreen()
   const startedAt = useRef(new Date().toISOString())
   const finished = useRef(false)
 
@@ -67,6 +69,19 @@ export default function ExamSession() {
       setSaveError(err.message)
     }
   }, [answers, exam, mode, navigate, questions])
+
+  // Plein écran : raccourci clavier F, et sortie automatique en quittant la session
+  const { toggle: toggleFullscreen, exit: exitFullscreen } = fullscreen
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+      toggleFullscreen()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [toggleFullscreen])
+  useEffect(() => () => exitFullscreen(), [exitFullscreen])
 
   // Minuteur (mode Examen) — soumission automatique à 0 (scénario A1)
   const finishRef = useRef(finish)
@@ -166,7 +181,20 @@ export default function ExamSession() {
               ⏱ {formatDuration(timeLeft)}
             </div>
           )}
-          <button onClick={() => setConfirmQuit(true)} className="ms-auto rounded-md px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 sm:ms-0">
+          {fullscreen.supported && (
+            <button
+              onClick={fullscreen.toggle}
+              aria-pressed={fullscreen.active}
+              title={t('session.fullscreenHint')}
+              className="ms-auto flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 hover:text-white sm:ms-0"
+            >
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {fullscreen.active ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+              </svg>
+              <span className="hidden md:inline">{fullscreen.active ? t('session.exitFullscreen') : t('session.fullscreen')}</span>
+            </button>
+          )}
+          <button onClick={() => setConfirmQuit(true)} className={`rounded-md px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 ${fullscreen.supported ? '' : 'ms-auto sm:ms-0'}`}>
             {t('session.quit')}
           </button>
         </div>

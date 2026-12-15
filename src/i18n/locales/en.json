@@ -309,7 +309,10 @@
     "quitTitle": "Quit the session?",
     "stay": "Stay",
     "quitNoSave": "Quit without saving",
-    "quitText": "Your answers will not be saved."
+    "quitText": "Your answers will not be saved.",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "fullscreenHint": "Full screen (F key)"
   },
   "dashboard": {
     "hello": "Hello {{name}}",

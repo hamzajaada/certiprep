@@ -52,6 +52,7 @@ L'adresse de l'API se règle dans `.env` (copie de `.env.example`) : `VITE_API_U
 - Catalogue par fournisseur, certifications, recherche
 - **Mode Entraînement** : correction et explication immédiates
 - **Mode Examen** : questions mélangées, minuteur (90 s / question), marquage, envoi automatique à 0
+- **Plein écran** pendant le passage (bouton ou touche F), quitté automatiquement en sortant de la session
 - Résultat corrigé **par le serveur**, correction détaillée filtrable
 - Tableau de bord : statistiques, historique, favoris
 

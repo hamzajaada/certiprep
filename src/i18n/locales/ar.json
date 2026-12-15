@@ -309,7 +309,10 @@
     "quitTitle": "الخروج من الجلسة؟",
     "stay": "البقاء",
     "quitNoSave": "الخروج بدون حفظ",
-    "quitText": "لن يتم حفظ إجاباتك."
+    "quitText": "لن يتم حفظ إجاباتك.",
+    "fullscreen": "ملء الشاشة",
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "fullscreenHint": "ملء الشاشة (مفتاح F)"
   },
   "dashboard": {
     "hello": "مرحبًا {{name}}",
