@@ -19,7 +19,7 @@ else
   (cd "$DIR" && zip -r /tmp/app.zip .)
 fi
 
-code=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST \
+code=$(curl -sS --retry 3 --retry-all-errors --retry-delay 15 -o /tmp/resp.txt -w "%{http_code}" -X POST \
   -u "$PUBLISH_USER:$PUBLISH_PWD" \
   -H "Content-Type: application/zip" \
   --data-binary @/tmp/app.zip \
