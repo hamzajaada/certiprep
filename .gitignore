@@ -6,3 +6,14 @@ dist-stage
 .env
 .env.local
 .idea/
+
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+.idea/
