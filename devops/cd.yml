@@ -19,7 +19,7 @@ resources:
           include: [ main ]
 
 pool:
-  vmImage: ubuntu-latest
+  name: 'Default'
 
 variables:
   - name: API_PROD
