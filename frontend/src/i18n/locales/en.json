@@ -111,6 +111,7 @@
   },
   "errors": {
     "server": {
+      "agentTimeout": "The model took more than 2 minutes. Make a shorter request.",
       "acces_refuse": "Access denied.",
       "acces_reserve_aux_administrateurs": "Administrators only.",
       "adresse_email_invalide": "Invalid email address.",

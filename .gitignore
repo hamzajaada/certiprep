@@ -6,8 +6,3 @@ dist-stage
 .env
 .env.local
 .idea/
-node_modules/
-target/
-dist/
-dist-prod/
-dist-stage/

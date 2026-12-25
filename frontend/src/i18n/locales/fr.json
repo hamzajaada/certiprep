@@ -111,6 +111,7 @@
   },
   "errors": {
     "server": {
+      "agentTimeout": "Le modèle a dépassé 2 minutes. Faites une demande plus courte.",
       "acces_refuse": "Accès refusé.",
       "acces_reserve_aux_administrateurs": "Accès réservé aux administrateurs.",
       "adresse_email_invalide": "Adresse email invalide.",

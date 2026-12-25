@@ -22,6 +22,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,8 +39,10 @@ import java.util.regex.Pattern;
 public class QuestionBotService {
 
     private static final Logger log = LoggerFactory.getLogger(QuestionBotService.class);
-    private static final int MAX_PAGE_CHARS = 12_000;
-    private static final int MAX_SOURCE_TRIES = 6;
+    private static final int MAX_PAGE_CHARS = 4_000;
+    private static final int MAX_SOURCE_TRIES = 3;
+    private static final Duration TIME_LIMIT = Duration.ofSeconds(110);
+    private static final int MAX_ANSWER_TOKENS = 450;
     private static final Pattern SCRIPTS = Pattern.compile("(?is)<(script|style|noscript)[^>]*>.*?</\\1>");
     private static final Pattern TAGS = Pattern.compile("(?s)<[^>]+>");
     private static final Pattern SPACES = Pattern.compile("\\s+");
@@ -96,26 +99,41 @@ public class QuestionBotService {
         }
         Exam exam = exams.findById(examCode).orElseThrow(() -> ApiException.notFound("Examen introuvable."));
         String vendorId = exam.getVendor() == null ? "" : exam.getVendor().getId();
+        long deadline = System.nanoTime() + TIME_LIMIT.toNanos();
         PageText source = findWorkingSource(vendorId);
 
         String prompt = """
                 Examen : %s — %s
-                Nombre de questions demandé : %d
                 Texte source (extrait de la page officielle %s) :
                 %s
 
-                Format attendu :
+                Rédige UNE seule question. Format attendu :
                 {"questions":[{"text":"...","choices":[{"label":"...","correct":false},{"label":"...","correct":true}],"explanation":"..."}]}
-                """.formatted(exam.getCode(), exam.getTitle(), count, source.uri().getHost(), source.text());
+                """.formatted(exam.getCode(), exam.getTitle(), source.uri().getHost(), source.text());
 
-        JsonNode answer = ask(prompt);
         List<QuestionDraftDto> created = new ArrayList<>();
-        for (JsonNode q : answer.path("questions")) {
-            if (created.size() >= count) break;
-            QuestionDraft draft = toDraft(q, exam, source.uri().toString());
-            if (draft != null) {
-                created.add(toDto(drafts.save(draft)));
+        List<String> done = new ArrayList<>();
+        long longest = 0;
+        // Une question par appel : chaque brouillon terminé est gardé, même si le temps manque ensuite
+        for (int attempt = 0; attempt < count + 2 && created.size() < count; attempt++) {
+            long start = System.nanoTime();
+            Duration left = Duration.ofNanos(deadline - start);
+            // Ne pas lancer un appel qui n'a pas le temps de finir
+            if (left.toSeconds() < 5 || (!created.isEmpty() && left.toNanos() < longest)) break;
+            String avoid = done.isEmpty() ? "" : "\nSujet différent de : " + String.join(" | ", done);
+            try {
+                for (JsonNode q : ask(prompt + avoid, left).path("questions")) {
+                    if (created.size() >= count) break;
+                    QuestionDraft draft = toDraft(q, exam, source.uri().toString());
+                    if (draft == null || done.contains(cut(draft.getText(), 120))) continue;
+                    created.add(toDto(drafts.save(draft)));
+                    done.add(cut(draft.getText(), 120));
+                }
+            } catch (ApiException e) {
+                if (!created.isEmpty()) break;
+                if (attempt >= 1 || Duration.ofNanos(deadline - System.nanoTime()).toSeconds() < 5) throw e;
             }
+            longest = Math.max(longest, System.nanoTime() - start);
         }
         if (created.isEmpty()) {
             throw new ApiException(HttpStatus.BAD_GATEWAY, "Aucune question exploitable n'a été générée. Essayez de nouveau.");
@@ -238,7 +256,7 @@ public class QuestionBotService {
     private String fetch(URI uri) {
         try {
             HttpRequest req = HttpRequest.newBuilder(uri)
-                    .timeout(Duration.ofSeconds(20))
+                    .timeout(Duration.ofSeconds(8))
                     .header("User-Agent", "CertiPrep-QuestionBot/1.0 (projet pedagogique)")
                     .GET()
                     .build();
@@ -265,16 +283,18 @@ public class QuestionBotService {
         return s.length() > MAX_PAGE_CHARS ? s.substring(0, MAX_PAGE_CHARS) : s;
     }
 
-    private JsonNode ask(String userPrompt) {
+    private JsonNode ask(String userPrompt, Duration limit) {
         try {
             String body = json.writeValueAsString(Map.of(
                     "model", model,
                     "temperature", 0.3,
+                    "max_tokens", MAX_ANSWER_TOKENS,
+                    "response_format", Map.of("type", "json_object"),
                     "messages", List.of(
                             Map.of("role", "system", "content", RULES),
                             Map.of("role", "user", "content", userPrompt))));
             HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(baseUrl + "/chat/completions"))
-                    .timeout(Duration.ofMinutes(5))
+                    .timeout(limit)
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(body));
             if (!apiKey.isBlank()) request.header("Authorization", "Bearer " + apiKey);
@@ -295,6 +315,8 @@ public class QuestionBotService {
                 throw new ApiException(HttpStatus.BAD_GATEWAY, "Le modèle a donné une réponse inutilisable. Réessayez.");
             }
             return json.readTree(text.substring(start, end + 1));
+        } catch (HttpTimeoutException e) {
+            throw new ApiException(HttpStatus.GATEWAY_TIMEOUT, "Le modèle a dépassé 2 minutes. Faites une demande plus courte.");
         } catch (IOException e) {
             throw new ApiException(HttpStatus.BAD_GATEWAY, "Le service d'IA est indisponible.");
         } catch (InterruptedException e) {

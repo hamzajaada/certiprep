@@ -111,6 +111,7 @@
   },
   "errors": {
     "server": {
+      "agentTimeout": "استغرق النموذج أكثر من دقيقتين. قدّم طلبًا أقصر.",
       "acces_refuse": "تم رفض الوصول.",
       "acces_reserve_aux_administrateurs": "الوصول مخصّص للمسؤولين فقط.",
       "adresse_email_invalide": "البريد الإلكتروني غير صالح.",

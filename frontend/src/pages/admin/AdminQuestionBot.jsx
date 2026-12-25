@@ -12,7 +12,7 @@ export default function AdminQuestionBot() {
   const [status, setStatus] = useState(null)
   const [exams, setExams] = useState([])
   const [examCode, setExamCode] = useState('')
-  const [count, setCount] = useState(5)
+  const [count, setCount] = useState(3)
   const [drafts, setDrafts] = useState([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
