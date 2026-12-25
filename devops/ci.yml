@@ -1,0 +1,80 @@
+# ============================================================================
+# CI (intégration continue) : compile, teste et produit les artefacts.
+# Ce pipeline NE DÉPLOIE RIEN. Le pipeline CD (cd.yml) est lancé à sa réussite.
+# Nom à donner au pipeline dans Azure DevOps : certiprep-ci
+# ============================================================================
+name: certiprep-ci-$(Rev:r)
+
+trigger:
+  branches:
+    include: [ main ]
+  paths:
+    include:
+      - backend/*
+      - frontend/*
+      - devops/ci.yml
+
+pr:
+  branches:
+    include: [ main ]
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Build
+    displayName: 'CI : compilation et tests'
+    jobs:
+      - job: Backend
+        displayName: 'Backend Spring Boot (Maven)'
+        steps:
+          - task: JavaToolInstaller@0
+            displayName: 'Installer Java 17'
+            inputs:
+              versionSpec: '17'
+              jdkArchitectureOption: 'x64'
+              jdkSourceOption: 'PreInstalled'
+
+          - script: mvn -B -ntp verify
+            displayName: 'Compilation, tests et jar'
+            workingDirectory: backend
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publier le jar (artefact backend)'
+            inputs:
+              targetPath: backend/target/certiprep-backend-1.0.0.jar
+              artifact: backend
+
+      - job: Frontend
+        displayName: 'Frontend React (Vite)'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Installer Node.js 22'
+            inputs:
+              versionSpec: '22.x'
+
+          - script: |
+              npm ci --no-audit --no-fund
+              npm run build -- --outDir dist-prod
+            displayName: 'Dépendances et build production'
+            workingDirectory: frontend
+            env:
+              VITE_API_URL: 'https://api-certiprep.azurewebsites.net/api'
+
+          - script: npm run build -- --outDir dist-stage
+            displayName: 'Build stage (API de test)'
+            workingDirectory: frontend
+            env:
+              VITE_API_URL: 'https://api-certiprep-stage.azurewebsites.net/api'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publier le build production (artefact frontend-prod)'
+            inputs:
+              targetPath: frontend/dist-prod
+              artifact: frontend-prod
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publier le build stage (artefact frontend-stage)'
+            inputs:
+              targetPath: frontend/dist-stage
+              artifact: frontend-stage

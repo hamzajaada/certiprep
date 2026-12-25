@@ -1,0 +1,30 @@
+flowchart LR
+    U(("Utilisateur"))
+    subgraph SYS["Système CertiPrep"]
+        direction TB
+        UC1(["S'inscrire"])
+        UC2(["S'authentifier"])
+        UC3(["Se déconnecter"])
+        UC4(["Parcourir les fournisseurs"])
+        UC5(["Consulter une certification"])
+        UC6(["Rechercher un examen"])
+        UC7(["Consulter le détail d'un examen"])
+        UC8(["Passer un examen"])
+        UC9(["Mode Entraînement"])
+        UC10(["Mode Examen chronométré"])
+        UC11(["Marquer une question à revoir"])
+        UC12(["Consulter le résultat et la correction"])
+        UC13(["Consulter le tableau de bord"])
+        UC14(["Gérer ses favoris"])
+        UC15(["Gérer son profil"])
+    end
+    U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC12 & UC13 & UC14 & UC15
+    UC9 -- "hérite de" --> UC8
+    UC10 -- "hérite de" --> UC8
+    UC8 -. "«include»" .-> UC2
+    UC12 -. "«include»" .-> UC2
+    UC13 -. "«include»" .-> UC2
+    UC14 -. "«include»" .-> UC2
+    UC15 -. "«include»" .-> UC2
+    UC11 -. "«extend»" .-> UC10
+    UC14 -. "«extend»" .-> UC7

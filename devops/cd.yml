@@ -1,0 +1,93 @@
+# ============================================================================
+# CD (déploiement continu) : démarré automatiquement quand certiprep-ci réussit sur main.
+#   1. Stage  : déploie les artefacts sur les applications de test, puis vérifie qu'elles répondent.
+#   2. Deploy : si le stage est vert, déploie en production, puis vérifie.
+# Nom à donner au pipeline dans Azure DevOps : certiprep-cd
+# Variables secrètes à définir dans ce pipeline (Edit > Variables) :
+#   API_PUBLISH_USER, API_PUBLISH_PWD, WEB_PUBLISH_USER, WEB_PUBLISH_PWD
+# ============================================================================
+name: certiprep-cd-$(Rev:r)
+
+trigger: none
+
+resources:
+  pipelines:
+    - pipeline: ci
+      source: certiprep-ci
+      trigger:
+        branches:
+          include: [ main ]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - name: API_PROD
+    value: api-certiprep
+  - name: WEB_PROD
+    value: web-certiprep
+  - name: API_STAGE
+    value: api-certiprep-stage
+  - name: WEB_STAGE
+    value: web-certiprep-stage
+
+stages:
+  - stage: Stage
+    displayName: 'Stage : déploiement de test et vérification'
+    jobs:
+      - job: DeployStage
+        displayName: 'Déployer sur le stage'
+        steps:
+          - checkout: self
+          - download: ci
+            displayName: 'Récupérer le jar (CI)'
+            artifact: backend
+          - download: ci
+            displayName: 'Récupérer le frontend stage (CI)'
+            artifact: frontend-stage
+
+          - script: bash devops/scripts/deploy.sh api "$(API_STAGE)" "$(Pipeline.Workspace)/ci/backend"
+            displayName: 'Déployer l API (stage)'
+            env:
+              PUBLISH_USER: $(API_PUBLISH_USER)
+              PUBLISH_PWD: $(API_PUBLISH_PWD)
+
+          - script: bash devops/scripts/deploy.sh web "$(WEB_STAGE)" "$(Pipeline.Workspace)/ci/frontend-stage"
+            displayName: 'Déployer le frontend (stage)'
+            env:
+              PUBLISH_USER: $(WEB_PUBLISH_USER)
+              PUBLISH_PWD: $(WEB_PUBLISH_PWD)
+
+          - script: bash devops/scripts/smoke.sh "https://$(API_STAGE).azurewebsites.net" "https://$(WEB_STAGE).azurewebsites.net"
+            displayName: 'Vérifier le stage'
+
+  - stage: Deploy
+    displayName: 'Deploy : production'
+    dependsOn: Stage
+    condition: succeeded()
+    jobs:
+      - job: DeployProd
+        displayName: 'Déployer en production'
+        steps:
+          - checkout: self
+          - download: ci
+            displayName: 'Récupérer le jar (CI)'
+            artifact: backend
+          - download: ci
+            displayName: 'Récupérer le frontend production (CI)'
+            artifact: frontend-prod
+
+          - script: bash devops/scripts/deploy.sh api "$(API_PROD)" "$(Pipeline.Workspace)/ci/backend"
+            displayName: 'Déployer l API (production)'
+            env:
+              PUBLISH_USER: $(API_PUBLISH_USER)
+              PUBLISH_PWD: $(API_PUBLISH_PWD)
+
+          - script: bash devops/scripts/deploy.sh web "$(WEB_PROD)" "$(Pipeline.Workspace)/ci/frontend-prod"
+            displayName: 'Déployer le frontend (production)'
+            env:
+              PUBLISH_USER: $(WEB_PUBLISH_USER)
+              PUBLISH_PWD: $(WEB_PUBLISH_PWD)
+
+          - script: bash devops/scripts/smoke.sh "https://$(API_PROD).azurewebsites.net" "https://$(WEB_PROD).azurewebsites.net"
+            displayName: 'Vérifier la production'
