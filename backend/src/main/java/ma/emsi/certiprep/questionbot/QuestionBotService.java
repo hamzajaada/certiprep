@@ -42,7 +42,7 @@ public class QuestionBotService {
     private static final int MAX_PAGE_CHARS = 4_000;
     private static final int MAX_SOURCE_TRIES = 3;
     private static final Duration TIME_LIMIT = Duration.ofSeconds(110);
-    private static final int MAX_ANSWER_TOKENS = 450;
+    private static final int MAX_ANSWER_TOKENS = 2000;
     private static final Pattern SCRIPTS = Pattern.compile("(?is)<(script|style|noscript)[^>]*>.*?</\\1>");
     private static final Pattern TAGS = Pattern.compile("(?s)<[^>]+>");
     private static final Pattern SPACES = Pattern.compile("\\s+");
@@ -307,13 +307,16 @@ public class QuestionBotService {
                 log.warn("Question-bot : le modèle a répondu {}", res.statusCode());
                 throw new ApiException(HttpStatus.BAD_GATEWAY, "Le service d'IA est indisponible.");
             }
-            String text = json.readTree(res.body()).path("choices").path(0).path("message").path("content").asText("");
-            // Certains modèles entourent le JSON de texte ou de balises
-            int start = text.indexOf('{');
-            int end = text.lastIndexOf('}');
-            if (start < 0 || end < start) {
-                throw new ApiException(HttpStatus.BAD_GATEWAY, "Le modèle a donné une réponse inutilisable. Réessayez.");
-            }
+         JsonNode choice = json.readTree(res.body()).path("choices").path(0);
+String text = choice.path("message").path("content").asText("");
+// Certains modèles entourent le JSON de texte ou de balises
+int start = text.indexOf('{');
+int end = text.lastIndexOf('}');
+if (start < 0 || end < start) {
+    log.warn("Question-bot : réponse inutilisable, finish_reason={}, longueur={}",
+            choice.path("finish_reason").asText("?"), text.length());
+    throw new ApiException(HttpStatus.BAD_GATEWAY, "Le modèle a donné une réponse inutilisable. Réessayez.");
+}
             return json.readTree(text.substring(start, end + 1));
         } catch (HttpTimeoutException e) {
             throw new ApiException(HttpStatus.GATEWAY_TIMEOUT, "Le modèle a dépassé 2 minutes. Faites une demande plus courte.");
