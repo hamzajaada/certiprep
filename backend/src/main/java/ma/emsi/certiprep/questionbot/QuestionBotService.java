@@ -41,8 +41,8 @@ public class QuestionBotService {
     private static final Logger log = LoggerFactory.getLogger(QuestionBotService.class);
     private static final int MAX_PAGE_CHARS = 4_000;
     private static final int MAX_SOURCE_TRIES = 3;
-    private static final Duration TIME_LIMIT = Duration.ofSeconds(110);
-    private static final int MAX_ANSWER_TOKENS = 2000;
+    private static final Duration TIME_LIMIT = Duration.ofSeconds(300);
+    private static final int MAX_ANSWER_TOKENS = 8000;
     private static final Pattern SCRIPTS = Pattern.compile("(?is)<(script|style|noscript)[^>]*>.*?</\\1>");
     private static final Pattern TAGS = Pattern.compile("(?s)<[^>]+>");
     private static final Pattern SPACES = Pattern.compile("\\s+");
@@ -107,7 +107,7 @@ public class QuestionBotService {
                 Texte source (extrait de la page officielle %s) :
                 %s
 
-                Rédige UNE seule question. Format attendu :
+                Format attendu :
                 {"questions":[{"text":"...","choices":[{"label":"...","correct":false},{"label":"...","correct":true}],"explanation":"..."}]}
                 """.formatted(exam.getCode(), exam.getTitle(), source.uri().getHost(), source.text());
 
@@ -122,7 +122,9 @@ public class QuestionBotService {
             if (left.toSeconds() < 5 || (!created.isEmpty() && left.toNanos() < longest)) break;
             String avoid = done.isEmpty() ? "" : "\nSujet différent de : " + String.join(" | ", done);
             try {
-                for (JsonNode q : ask(prompt + avoid, left).path("questions")) {
+                String wanted = "\nRédige exactement " + (count - created.size())
+        + " question(s), chacune sur une notion différente.";
+for (JsonNode q : ask(prompt + wanted + avoid, left).path("questions")) {
                     if (created.size() >= count) break;
                     QuestionDraft draft = toDraft(q, exam, source.uri().toString());
                     if (draft == null || done.contains(cut(draft.getText(), 120))) continue;
