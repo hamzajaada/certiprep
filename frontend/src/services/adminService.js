@@ -23,6 +23,20 @@ export const adminService = {
   updateQuestion: (id, data) => http(`/admin/questions/${id}`, { method: 'PUT', body: data }),
   deleteQuestion: (id) => http(`/admin/questions/${id}`, { method: 'DELETE' }),
 
+  getQuestionBotStatus: () => http('/admin/question-bot/status'),
+  generateQuestions: (data) => http('/admin/question-bot/generate', { method: 'POST', body: data }),
+  getQuestionDrafts: (examCode) => http(`/admin/question-bot/drafts?exam=${enc(examCode)}`),
+  publishDraft: (id) => http(`/admin/question-bot/drafts/${id}/publish`, { method: 'POST' }),
+  deleteDraft: (id) => http(`/admin/question-bot/drafts/${id}`, { method: 'DELETE' }),
+
+  getAgentStatus: () => http('/admin/agent'),
+  getConversations: () => http('/admin/agent/conversations'),
+  getConversation: (id) => http(`/admin/agent/conversations/${id}`),
+  deleteConversation: (id) => http(`/admin/agent/conversations/${id}`, { method: 'DELETE' }),
+  sendToAgent: (conversationId, task) => http('/admin/agent/messages', { method: 'POST', body: { conversationId, task } }),
+  applyChanges: (id) => http(`/admin/agent/messages/${id}/apply`, { method: 'POST' }),
+  undoChanges: (id) => http(`/admin/agent/messages/${id}/undo`, { method: 'POST' }),
+
   getUsers: () => http('/admin/users'),
   changeRole: (id, role) => http(`/admin/users/${id}/role`, { method: 'PUT', body: { role } }),
   deleteUser: (id) => http(`/admin/users/${id}`, { method: 'DELETE' }),

@@ -9,7 +9,7 @@ export default function Footer() {
   const vendors = useFetch(() => catalogService.getVendors()).data ?? []
   const popular = (useFetch(() => catalogService.getPopularExams()).data ?? []).slice(0, 8)
   return (
-    <footer className="mt-16 bg-navy-900 text-slate-300">
+    <footer className="mt-16 border-t-[14px] border-blue-500 bg-navy-900 text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo />

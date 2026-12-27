@@ -111,6 +111,7 @@
   },
   "errors": {
     "server": {
+      "agentTimeout": "Le modèle a dépassé 2 minutes. Faites une demande plus courte.",
       "acces_refuse": "Accès refusé.",
       "acces_reserve_aux_administrateurs": "Accès réservé aux administrateurs.",
       "adresse_email_invalide": "Adresse email invalide.",
@@ -160,7 +161,32 @@
       "veuillez_connecter": "Veuillez vous connecter.",
       "ne_pouvez_retirer_votre_propre": "Vous ne pouvez pas retirer votre propre rôle administrateur.",
       "ne_pouvez_supprimer_votre_propre": "Vous ne pouvez pas supprimer votre propre compte.",
-      "donnees_invalides": "Données invalides."
+      "donnees_invalides": "Données invalides.",
+      "agent_task": "Décrivez la tâche.",
+      "agent_long": "La description est trop longue.",
+      "agent_off": "L'agent est désactivé.",
+      "agent_read": "Impossible de lire le projet.",
+      "agent_write": "Impossible d'écrire dans le projet.",
+      "agent_forbidden": "L'agent a demandé un fichier interdit.",
+      "agent_changed": "Les fichiers ont changé depuis la proposition. Relancez l'agent.",
+      "agent_gone": "Cette proposition n'est plus disponible.",
+      "agent_invalid": "Le modèle a donné une réponse inutilisable. Réessayez.",
+      "agent_limit": "Limite gratuite atteinte. Réessayez plus tard.",
+      "agent_key": "Clé API de l'agent absente ou refusée.",
+      "agent_down": "Le service d'IA est indisponible.",
+      "agent_notfound": "Conversation introuvable.",
+      "qbot_desactive": "Le générateur de questions est désactivé.",
+      "qbot_source_refusee": "Seules les pages officielles autorisées (https) sont acceptées.",
+      "qbot_source_illisible": "Impossible de lire la page source.",
+      "qbot_aucune_question": "Aucune question exploitable n'a été générée. Essayez de nouveau.",
+      "qbot_brouillon_introuvable": "Brouillon introuvable.",
+      "qbot_brouillon_illisible": "Brouillon illisible.",
+      "qbot_nombre": "Entre 1 et 10 questions.",
+      "qbot_source_obligatoire": "La page source est obligatoire.",
+      "adresse_trop_longue": "Adresse trop longue.",
+      "ia_indisponible": "Le service d'IA est indisponible.",
+      "qbot_aucune_source": "Aucune page officielle n'a pu être lue pour cet examen.",
+      "qbot_pas_de_source": "Aucune source officielle configurée pour ce fournisseur."
     },
     "network": "Impossible de joindre le serveur. Vérifiez que le backend Spring Boot est démarré.",
     "status": "Erreur {{status}}"
@@ -356,7 +382,9 @@
       "certifications": "Certifications",
       "exams": "Examens",
       "questions": "Questions",
-      "users": "Utilisateurs"
+      "users": "Utilisateurs",
+      "agent": "Agent",
+      "questionBot": "Questions IA"
     },
     "title": "Administration",
     "viewSite": "Voir le site",
@@ -458,5 +486,100 @@
     "roleOf": "Rôle de {{name}}",
     "deleteTitle": "Supprimer ce compte ?",
     "deleteText": "Le compte de <1>{{name}}</1> et toutes ses tentatives seront supprimés définitivement."
+  },
+  "agent": {
+    "title": "Agent de code",
+    "subtitle": "Décrivez une modification, relisez la proposition, puis appliquez-la.",
+    "disabled": "L'agent est désactivé. Activez-le sur votre PC en suivant docs/AGENT.md.",
+    "task": "Que faut-il faire ?",
+    "placeholder": "Ajoute une page « À propos » avec un lien dans le menu",
+    "model": "Modèle : {{model}}",
+    "working": "L'agent travaille, cela peut prendre quelques minutes…",
+    "review": "Relisez chaque fichier avant d'appliquer : le code vient d'une IA et peut contenir des erreurs.",
+    "apply": "Appliquer",
+    "applied": "Changements appliqués. Redémarrez le backend si un fichier Java a changé.",
+    "undo": "Annuler les changements",
+    "before": "Avant",
+    "after": "Après",
+    "newFile": "Nouveau fichier",
+    "newChat": "Nouvelle conversation",
+    "history": "Conversations",
+    "empty": "Aucune conversation.",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer cette conversation ?",
+    "send": "Envoyer",
+    "you": "Vous",
+    "files": "{{count}} fichier(s)",
+    "guide": {
+      "title": "Guide des prompts",
+      "intro": "Un bon prompt indique le fichier exact, une seule action et les valeurs précises. Plus la demande est précise, plus l'agent répond vite et juste.",
+      "structureTitle": "Structure d'une demande",
+      "structure": [
+        "Le fichier exact, depuis la racine (frontend/src/...).",
+        "Une seule action par demande.",
+        "Le comportement attendu, avec les valeurs exactes (couleur, taille, texte).",
+        "Ce qui ne doit pas changer, et les autres fichiers à ne pas toucher.",
+        "Les règles du projet : textes visibles dans fr.json, en.json et ar.json ; appels API dans les services."
+      ],
+      "templateTitle": "Modèle à copier",
+      "template": "Dans <chemin/du/fichier>, <action précise>.\n- Comportement attendu : <résultat exact>.\n- Valeurs exactes : <couleur, taille, texte>.\n- Ne modifie aucun autre fichier.",
+      "goodTitle": "Bon exemple",
+      "good": "Dans frontend/src/components/layout/Footer.jsx, remplace border-t-[14px] par border-t-[40px], en gardant border-blue-500. Ne modifie aucun autre fichier.",
+      "badTitle": "À éviter",
+      "bad": "Rends le pied de page plus joli.",
+      "tipsTitle": "Conseils (modèle local)",
+      "tips": [
+        "Une tâche par demande : plusieurs modifications à la fois augmentent le temps et les erreurs.",
+        "Donnez toujours le chemin du fichier : l'agent lit moins de fichiers, donc répond plus vite.",
+        "Écrivez la valeur, pas l'adjectif (« 40 px » plutôt que « plus épais »).",
+        "Relisez la proposition avant d'appliquer, et refusez-la si elle touche des fichiers non demandés."
+      ],
+      "promptsTitle": "Prompts prêts à copier",
+      "promptsHelp": "Remplacez seulement ce qui est entre crochets, ou utilisez tel quel.",
+      "copy": "Copier",
+      "copied": "Copié ✓",
+      "prompts": [
+        {
+          "label": "Modifier une valeur de style",
+          "text": "Dans frontend/src/components/layout/Footer.jsx, remplace border-t-[14px] par border-t-[40px], en gardant border-blue-500. Ne modifie aucun autre fichier."
+        },
+        {
+          "label": "Ajouter un texte visible",
+          "text": "Dans frontend/src/pages/Home.jsx, ajoute un titre h2 « Pourquoi CertiPrep ». Ajoute la clé home.whyTitle dans fr.json, en.json et ar.json. Ne modifie aucun autre fichier."
+        },
+        {
+          "label": "Afficher l'heure de Casablanca",
+          "text": "Dans frontend/src/components/layout/Header.jsx, affiche l'heure de Casablanca mise à jour chaque seconde, avec Intl.DateTimeFormat et le fuseau Africa/Casablanca. Nettoie l'intervalle au démontage. Ajoute le libellé dans fr.json, en.json et ar.json. Ne modifie aucun autre fichier."
+        },
+        {
+          "label": "Créer une nouvelle page",
+          "text": "Crée frontend/src/pages/About.jsx avec le titre « À propos » et un court paragraphe. Ajoute la route /about dans frontend/src/App.jsx. Les textes vont dans fr.json, en.json et ar.json. Ne modifie aucun autre fichier."
+        },
+        {
+          "label": "Ajouter une traduction",
+          "text": "Dans fr.json, en.json et ar.json, ajoute la clé footer.contact avec « Contact » en français, « Contact » en anglais et « اتصل بنا » en arabe. Ne modifie aucun autre fichier."
+        }
+      ]
+    }
+  },
+  "qbot": {
+    "title": "Générateur de questions",
+    "subtitle": "Crée des questions d'entraînement originales à partir d'une page officielle. Rien n'est publié tant que vous ne validez pas.",
+    "disabled": "Le générateur est désactivé sur ce poste. Activez-le avec QUESTIONBOT_ENABLED=true (voir docs/AGENT.md).",
+    "exam": "Examen",
+    "sourceUrl": "Page officielle (https)",
+    "count": "Nombre",
+    "sourceHelp": "La page officielle est choisie automatiquement parmi les sites du fournisseur : chaque lien est testé et le premier accessible est utilisé. Seuls les sites officiels sont lus.",
+    "generate": "Générer des brouillons",
+    "working": "Génération en cours, cela peut prendre une minute…",
+    "generated": "Brouillons créés. Relisez-les avant de publier.",
+    "drafts": "Brouillons à valider ({{count}})",
+    "empty": "Aucun brouillon pour cet examen.",
+    "publish": "Publier",
+    "published": "Question publiée. Elle est visible des candidats.",
+    "delete": "Supprimer",
+    "deleted": "Brouillon supprimé.",
+    "confirmDelete": "Supprimer ce brouillon ?",
+    "source": "Source"
   }
 }

@@ -1,0 +1,69 @@
+name: certiprep-cd-$(Rev:r)
+trigger: none
+
+resources:
+  pipelines:
+    - pipeline: ci
+      source: certiprep-ci
+      trigger:
+        branches:
+          include: [ main ]
+
+pool:
+  name: 'Default'
+
+variables:
+  BASH_EXE: 'C:\Program Files\Git\bin\bash.exe'
+
+stages:
+  - stage: Stage
+    displayName: 'Stage : déploiement de test et vérification'
+    jobs:
+      - job: DeployStage
+        steps:
+          - checkout: self
+          - download: ci
+            artifact: backend
+          - download: ci
+            artifact: frontend-stage
+          - script: '"$(BASH_EXE)" -c "sed -i ''s/\r$//'' devops/scripts/*.sh"'
+            displayName: 'Scripts en LF'
+          - script: '"$(BASH_EXE)" devops/scripts/deploy.sh api api-certiprep-stage "$(Pipeline.Workspace)/ci/backend"'
+            displayName: 'Déployer l API (stage)'
+            env:
+              PUBLISH_USER: $(API_PUBLISH_USER)
+              PUBLISH_PWD: $(API_PUBLISH_PWD)
+          - script: '"$(BASH_EXE)" devops/scripts/deploy.sh web web-certiprep-stage "$(Pipeline.Workspace)/ci/frontend-stage"'
+            displayName: 'Déployer le frontend (stage)'
+            env:
+              PUBLISH_USER: $(WEB_PUBLISH_USER)
+              PUBLISH_PWD: $(WEB_PUBLISH_PWD)
+          - script: '"$(BASH_EXE)" devops/scripts/smoke.sh https://api-certiprep-stage.azurewebsites.net https://web-certiprep-stage.azurewebsites.net'
+            displayName: 'Vérifier le stage'
+
+  - stage: Deploy
+    displayName: 'Deploy : production'
+    dependsOn: Stage
+    condition: succeeded()
+    jobs:
+      - job: DeployProd
+        steps:
+          - checkout: self
+          - download: ci
+            artifact: backend
+          - download: ci
+            artifact: frontend-prod
+          - script: '"$(BASH_EXE)" -c "sed -i ''s/\r$//'' devops/scripts/*.sh"'
+            displayName: 'Scripts en LF'
+          - script: '"$(BASH_EXE)" devops/scripts/deploy.sh api api-certiprep "$(Pipeline.Workspace)/ci/backend"'
+            displayName: 'Déployer l API (production)'
+            env:
+              PUBLISH_USER: $(API_PUBLISH_USER)
+              PUBLISH_PWD: $(API_PUBLISH_PWD)
+          - script: '"$(BASH_EXE)" devops/scripts/deploy.sh web web-certiprep "$(Pipeline.Workspace)/ci/frontend-prod"'
+            displayName: 'Déployer le frontend (production)'
+            env:
+              PUBLISH_USER: $(WEB_PUBLISH_USER)
+              PUBLISH_PWD: $(WEB_PUBLISH_PWD)
+          - script: '"$(BASH_EXE)" devops/scripts/smoke.sh https://api-certiprep.azurewebsites.net https://web-certiprep.azurewebsites.net'
+            displayName: 'Vérifier la production'

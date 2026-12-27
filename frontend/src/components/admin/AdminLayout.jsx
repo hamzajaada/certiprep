@@ -11,6 +11,8 @@ const links = [
   { to: '/admin/exams', label: 'admin.nav.exams', icon: 'M9 5h10M9 12h10M9 19h10M5 5h.01M5 12h.01M5 19h.01' },
   { to: '/admin/questions', label: 'admin.nav.questions', icon: 'M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18h.01' },
   { to: '/admin/users', label: 'admin.nav.users', icon: 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM4 21a8 8 0 0116 0' },
+  { to: '/admin/question-bot', label: 'admin.nav.questionBot', icon: 'M12 6v6l4 2M12 21a9 9 0 110-18 9 9 0 010 18z' },
+  { to: '/admin/agent', label: 'admin.nav.agent', icon: 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14' },
 ]
 
 export default function AdminLayout() {

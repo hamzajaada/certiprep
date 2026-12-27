@@ -111,6 +111,7 @@
   },
   "errors": {
     "server": {
+      "agentTimeout": "The model took more than 2 minutes. Make a shorter request.",
       "acces_refuse": "Access denied.",
       "acces_reserve_aux_administrateurs": "Administrators only.",
       "adresse_email_invalide": "Invalid email address.",
@@ -160,7 +161,32 @@
       "veuillez_connecter": "Please log in.",
       "ne_pouvez_retirer_votre_propre": "You cannot remove your own administrator role.",
       "ne_pouvez_supprimer_votre_propre": "You cannot delete your own account.",
-      "donnees_invalides": "Invalid data."
+      "donnees_invalides": "Invalid data.",
+      "agent_task": "Describe the task.",
+      "agent_long": "The description is too long.",
+      "agent_off": "The agent is disabled.",
+      "agent_read": "Unable to read the project.",
+      "agent_write": "Unable to write to the project.",
+      "agent_forbidden": "The agent asked for a forbidden file.",
+      "agent_changed": "The files changed since the proposal. Run the agent again.",
+      "agent_gone": "This proposal is no longer available.",
+      "agent_invalid": "The model gave an unusable answer. Try again.",
+      "agent_limit": "Free limit reached. Try again later.",
+      "agent_key": "The agent API key is missing or rejected.",
+      "agent_down": "The AI service is unavailable.",
+      "agent_notfound": "Conversation not found.",
+      "qbot_desactive": "The question generator is disabled.",
+      "qbot_source_refusee": "Only authorised official pages (https) are accepted.",
+      "qbot_source_illisible": "Unable to read the source page.",
+      "qbot_aucune_question": "No usable question was generated. Please try again.",
+      "qbot_brouillon_introuvable": "Draft not found.",
+      "qbot_brouillon_illisible": "Unreadable draft.",
+      "qbot_nombre": "Between 1 and 10 questions.",
+      "qbot_source_obligatoire": "The source page is required.",
+      "adresse_trop_longue": "Address too long.",
+      "ia_indisponible": "The AI service is unavailable.",
+      "qbot_aucune_source": "No official page could be read for this exam.",
+      "qbot_pas_de_source": "No official source is configured for this vendor."
     },
     "network": "Cannot reach the server. Check that the Spring Boot backend is running.",
     "status": "Error {{status}}"
@@ -356,7 +382,9 @@
       "certifications": "Certifications",
       "exams": "Exams",
       "questions": "Questions",
-      "users": "Users"
+      "users": "Users",
+      "agent": "Agent",
+      "questionBot": "AI questions"
     },
     "title": "Administration",
     "viewSite": "View site",
@@ -458,5 +486,100 @@
     "roleOf": "Role of {{name}}",
     "deleteTitle": "Delete this account?",
     "deleteText": "<1>{{name}}</1>'s account and all their attempts will be permanently deleted."
+  },
+  "agent": {
+    "title": "Code agent",
+    "subtitle": "Describe a change, review the proposal, then apply it.",
+    "disabled": "The agent is disabled. Enable it on your computer by following docs/AGENT.md.",
+    "task": "What should be done?",
+    "placeholder": "Add an “About” page with a link in the menu",
+    "model": "Model: {{model}}",
+    "working": "The agent is working, this can take a few minutes…",
+    "review": "Review every file before applying: the code comes from an AI and may contain mistakes.",
+    "apply": "Apply",
+    "applied": "Changes applied. Restart the backend if a Java file changed.",
+    "undo": "Undo changes",
+    "before": "Before",
+    "after": "After",
+    "newFile": "New file",
+    "newChat": "New conversation",
+    "history": "Conversations",
+    "empty": "No conversations yet.",
+    "delete": "Delete",
+    "confirmDelete": "Delete this conversation?",
+    "send": "Send",
+    "you": "You",
+    "files": "{{count}} file(s)",
+    "guide": {
+      "title": "Prompt guide",
+      "intro": "A good prompt names the exact file, a single action and precise values. The more precise the request, the faster and more accurate the agent.",
+      "structureTitle": "Structure of a request",
+      "structure": [
+        "The exact file, from the root (frontend/src/...).",
+        "One single action per request.",
+        "The expected behaviour, with exact values (colour, size, text).",
+        "What must not change, and the other files not to touch.",
+        "Project rules: visible text in fr.json, en.json and ar.json; API calls in the services."
+      ],
+      "templateTitle": "Template to copy",
+      "template": "In <path/to/file>, <precise action>.\n- Expected behaviour: <exact result>.\n- Exact values: <colour, size, text>.\n- Do not modify any other file.",
+      "goodTitle": "Good example",
+      "good": "In frontend/src/components/layout/Footer.jsx, replace border-t-[14px] with border-t-[40px], keeping border-blue-500. Do not modify any other file.",
+      "badTitle": "Avoid",
+      "bad": "Make the footer look nicer.",
+      "tipsTitle": "Tips (local model)",
+      "tips": [
+        "One task per request: several changes at once increase time and errors.",
+        "Always give the file path: the agent reads fewer files, so it answers faster.",
+        "Write the value, not the adjective (\"40 px\" rather than \"thicker\").",
+        "Review the proposal before applying it, and refuse it if it touches unrequested files."
+      ],
+      "promptsTitle": "Ready-to-copy prompts",
+      "promptsHelp": "Only replace what is in brackets, or use the text as is.",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "prompts": [
+        {
+          "label": "Change a style value",
+          "text": "In frontend/src/components/layout/Footer.jsx, replace border-t-[14px] with border-t-[40px], keeping border-blue-500. Do not modify any other file."
+        },
+        {
+          "label": "Add visible text",
+          "text": "In frontend/src/pages/Home.jsx, add an h2 title \"Why CertiPrep\". Add the key home.whyTitle in fr.json, en.json and ar.json. Do not modify any other file."
+        },
+        {
+          "label": "Show Casablanca time",
+          "text": "In frontend/src/components/layout/Header.jsx, show the Casablanca time updated every second, using Intl.DateTimeFormat and the Africa/Casablanca time zone. Clear the interval on unmount. Add the label in fr.json, en.json and ar.json. Do not modify any other file."
+        },
+        {
+          "label": "Create a new page",
+          "text": "Create frontend/src/pages/About.jsx with the title \"About\" and a short paragraph. Add the route /about in frontend/src/App.jsx. Texts go in fr.json, en.json and ar.json. Do not modify any other file."
+        },
+        {
+          "label": "Add a translation",
+          "text": "In fr.json, en.json and ar.json, add the key footer.contact with \"Contact\" in French, \"Contact\" in English and \"اتصل بنا\" in Arabic. Do not modify any other file."
+        }
+      ]
+    }
+  },
+  "qbot": {
+    "title": "Question generator",
+    "subtitle": "Creates original practice questions from an official page. Nothing is published until you validate it.",
+    "disabled": "The generator is disabled on this machine. Enable it with QUESTIONBOT_ENABLED=true (see docs/AGENT.md).",
+    "exam": "Exam",
+    "sourceUrl": "Official page (https)",
+    "count": "Count",
+    "sourceHelp": "The official page is chosen automatically among the vendor's sites: each link is tested and the first reachable one is used. Only official sites are read.",
+    "generate": "Generate drafts",
+    "working": "Generating, this may take a minute…",
+    "generated": "Drafts created. Review them before publishing.",
+    "drafts": "Drafts to validate ({{count}})",
+    "empty": "No draft for this exam.",
+    "publish": "Publish",
+    "published": "Question published. It is now visible to candidates.",
+    "delete": "Delete",
+    "deleted": "Draft deleted.",
+    "confirmDelete": "Delete this draft?",
+    "source": "Source"
   }
 }

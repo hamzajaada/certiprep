@@ -9,6 +9,8 @@ import AdminCertifications from './pages/admin/AdminCertifications'
 import AdminExams from './pages/admin/AdminExams'
 import AdminQuestions from './pages/admin/AdminQuestions'
 import AdminUsers from './pages/admin/AdminUsers'
+import AdminAgent from './pages/admin/AdminAgent'
+import AdminQuestionBot from './pages/admin/AdminQuestionBot'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -48,6 +50,8 @@ export default function App() {
             <Route path="exams" element={<AdminExams />} />
             <Route path="questions" element={<AdminQuestions />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="agent" element={<AdminAgent />} />
+            <Route path="question-bot" element={<AdminQuestionBot />} />
           </Route>
         </Route>
 

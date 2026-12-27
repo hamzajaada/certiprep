@@ -9,6 +9,21 @@ certiprep/
 └── src/       Front React (port 5173)
 ```
 
+## Structure du projet
+
+```
+certiprep/
+├── backend/        API Spring Boot (Java 17, Maven)
+├── frontend/       Application React (Vite) : package.json, src/, public/
+├── devops/         Pipelines Azure DevOps : ci.yml (intégration) et cd.yml (déploiement)
+│   └── scripts/    Scripts de déploiement et de vérification
+├── docs/           Documentation (agent, diagrammes)
+└── .env            Variables locales (non versionné)
+```
+
+Installation du frontend : `cd frontend && npm install && npm run dev`.
+Backend : `cd backend && mvn spring-boot:run`.
+
 ## Lancer le projet en local
 
 ### 1. Base de données (XAMPP)
@@ -44,6 +59,10 @@ npm run dev        # http://localhost:5173
 ```
 
 L'adresse de l'API se règle dans `.env` (copie de `.env.example`) : `VITE_API_URL=http://localhost:8080/api`.
+
+## Agent de code (gratuit)
+
+`npm run agent` lance OpenCode, qui implémente les tâches demandées dans le code. Configuration et limites : [docs/AGENT.md](docs/AGENT.md).
 
 ## Fonctionnalités
 

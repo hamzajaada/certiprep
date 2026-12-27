@@ -15,7 +15,7 @@ export const clearSession = () => {
 
 // Le serveur répond en français : on retrouve la clé de traduction du message pour l'afficher dans la langue choisie
 const serverKeys = Object.fromEntries(Object.entries(fr.errors.server).map(([key, text]) => [text, key]))
-function translateServerMessage(message) {
+export function translateServerMessage(message) {
   const key = serverKeys[message]
   return key ? i18n.t(`errors.server.${key}`) : message
 }

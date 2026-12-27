@@ -1,5 +1,19 @@
 node_modules
 dist
+dist-prod
+dist-stage
 .DS_Store
 .env
 .env.local
+.idea/
+
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+.idea/
